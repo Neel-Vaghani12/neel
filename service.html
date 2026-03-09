@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Radhe Builders</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous">
+    
+    
+    <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Segoe UI', Arial, sans-serif; background: #fff; color: #222; }
+    a { text-decoration: none; color: inherit; }
+    img { max-width: 100%; display: block; }
+
+    .navbar-custom {
+      position: fixed; top: 0; left: 0; width: 100vw; background: rgba(0,0,0,0.85);
+      z-index: 100; box-shadow: 0 2px 8px rgba(0,0,0,0.08); padding: 0.5rem 0; margin-top: 20px;
+    }
+    .navbar-content {
+      display: flex; align-items: center; justify-content: space-between;
+      max-width: 1200px; margin: 0 auto; padding: 0 2rem;
+    }
+    .logo { display: flex; align-items: center; gap: 0.75rem; }
+    .logo-text {
+      color: #fff; font-size: 1.5rem; font-weight: bold; letter-spacing: 1px;
+      text-shadow: 0 1px 4px rgba(0,0,0,0.3);
+    }
+    .nav-links { display: flex; gap: 1.5rem; margin-left: 2rem; }
+    .nav-link {
+      color: #fff; font-size: 1.1rem; font-weight: 500; text-decoration: none;
+      padding: 6px 18px; border-radius: 16px; transition: background 0.3s, color 0.3s, box-shadow 0.3s;
+    }
+    .nav-link:hover, .nav-link.active {
+      background: #ffef96; color: #222; box-shadow: 0 2px 8px rgba(255,239,150,0.18);
+    }
+    .emergency-btn {
+      background: #e53935; color: #fff; border: none; border-radius: 24px;
+      padding: 0.6rem 1.5rem; font-size: 1.1rem; font-weight: bold; cursor: pointer;
+      box-shadow: 0 2px 8px rgba(229,57,53,0.15); transition: background 0.2s, box-shadow 0.2s; margin-left: 2rem;
+    }
+    .emergency-btn:hover { background: #b71c1c; box-shadow: 0 4px 16px rgba(229,57,53,0.25); }
+
+    .spacer-80 { height: 20px; }
+    .hh1 { text-align: center; font-style: oblique; margin-top:110px; font-size: 2.5rem; color: #444; font-weight: 700; }
+    
+      .service-container {
+        max-width: 1200px;
+        margin: 60px auto 80px auto;
+      }
+    
+      .service-container .row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 32px 0;
+      }
+    
+      .service-card {
+        margin-bottom: 32px;
+        font-family: 'Segoe UI', 'Arial', 'Trebuchet MS', 'Comic Sans MS', cursive, sans-serif;
+      }
+    
+      .service-card .card {
+        border-radius: 18px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        transition: transform 0.25s cubic-bezier(.4,2,.6,1), box-shadow 0.25s, background 0.25s;
+        background: #fff;
+      }
+    
+      .service-card .card:hover {
+         transform: scale(1.02);
+        box-shadow: 0 8px 24px #c0c0c0;
+        transition: 0.5s;
+     
+      }
+    
+      .service-card .card-title {
+        font-weight: bold;
+        font-family: 'Bree Serif', 'Segoe UI', 'Arial', 'Trebuchet MS', 'Comic Sans MS', cursive, serif;
+        letter-spacing: 1px;
+        font-size: 1.45rem;
+        text-shadow: 0 1px 4px rgba(0,0,0,0.07);
+        margin-bottom: 0.7rem;
+      }
+    
+      .service-card .card-text {
+        font-family: 'Quicksand', 'Segoe UI', 'Arial', 'Trebuchet MS', 'Comic Sans MS', cursive, sans-serif;
+        font-size: 1.08rem;
+        color: #444;
+        line-height: 1.6;
+        padding-top: 8px;
+      }
+    
+      .service-card .florence { color: #e91e63; }
+    
+      .service-card .parisar { color: #388e3c; }
+    
+      .service-card .sanidhya { color: #1976d2; }
+    
+      .service-card .earth { color: #ff9800; }
+    
+      @media (max-width: 700px) {
+        .navbar-content { flex-direction: column; gap: 10px; padding: 0 0.5rem; }
+        .nav-links { margin-left: 0; gap: 0.7rem; }
+        .emergency-btn { margin-left: 0; margin-top: 8px; }
+        .service-container .row { flex-direction: column; }
+      }
+   
+      .service-gallery-container {
+        max-width: 1170px;
+        margin: 40px auto 80px auto;
+        padding: 32px 18px;
+        background: #000;
+        border-radius: 15px;
+       
+      }
+    
+      .service-gallery-img {
+        width: 100%;
+        max-width: 210px;
+        height: 190px;
+        object-fit: cover;
+        border-radius: 12px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.10);
+        margin: 20px auto;
+        display: block;
+        transition: transform 0.25s, box-shadow 0.25s;
+      }
+    
+      .service-gallery-img:hover {
+        transform: scale(1.07) rotate(-2deg);
+        
+      }
+    
+      .service-gallery-text {
+        text-align: center;
+        font-family: 'Segoe UI', 'Arial', 'Trebuchet MS', 'Comic Sans MS', cursive, sans-serif;
+      }
+    
+      .service-gallery-text h4 {
+        font-family: 'Bree Serif', 'Segoe UI', serif;
+        font-size: 1.35rem;
+        color: #fff;
+        margin-bottom: 10px;
+        font-weight: bold;
+      }
+    
+      .service-gallery-text p {
+        font-size: 1.08rem;
+        color: #ffef96;
+        margin-bottom: 18px;
+      }
+    
+      .service-pricing-btn {
+        font-size: 1.08rem;
+        font-weight: 600;
+        border-radius: 22px;
+        padding: 10px 28px;
+        background: #323232;
+        transition: background 0.2s, color 0.2s, box-shadow 0.2s;
+      }
+    
+      .service-pricing-btn:hover {
+        color: #fff;
+    
+      }
+    
+      @media (max-width: 900px) {
+        .service-gallery-img { max-width: 100%; height: 120px; }
+      }
+    
+      @media (max-width: 700px) {
+        .service-gallery-container { padding: 12px 2px; }
+        .service-gallery-img { height: 90px; }
+        .service-gallery-text h4 { font-size: 1.1rem; }
+        .service-gallery-text p { font-size: 0.98rem; }
+      }
+    
+      .what-we-provide-container {
+        max-width: 1400px;
+        margin: 60px auto 80px auto;
+        padding: 32px 10px 10px 10px;
+      }
+    
+      .wwp-title {
+        text-align: center;
+        font-family: 'Bree Serif', 'Segoe UI', serif;
+        font-size: 2.9rem;
+        color: #222;
+        font-weight: bold;
+        margin-bottom: 56px;
+        letter-spacing: 1px;
+        text-shadow: 0 2px 8px #c0c0c0;
+      }
+    
+      .wwp-row {
+        display: flex;
+        justify-content: center;
+        gap: 32px 0;
+        margin-bottom: 24px;
+      }
+    
+      .wwp-card {
+        position: relative;
+        min-height: 220px;
+        height: 340px;
+        background-size: cover;
+        background-position: center;
+        border-radius: 18px;
+        margin: 0 18px 24px 18px;
+        display: flex;
+        align-items: flex-end;
+        box-shadow: 0 2px 12px rgba(0,0,0,0.13);
+        overflow: hidden;
+        transition: transform 0.25s, box-shadow 0.25s;
+        width: 460px;
+        justify-content: center;
+      }
+
+      .wwp-card2 {
+        position: relative;
+        min-height: 220px;
+        height: 340px;
+        background-size: cover;
+        background-position: center;
+        border-radius: 18px;
+        margin: 0 18px 24px 18px;
+        display: flex;
+        align-items: flex-end;
+        box-shadow: 0 2px 12px rgba(0,0,0,0.13);
+        overflow: hidden;
+        transition: transform 0.25s, box-shadow 0.25s;
+        width: 690px;
+        justify-content: center;
+      }
+    
+      .wwp-card:hover {
+        transform: scale(1.03) rotate(-1deg);
+        box-shadow: 0 8px 16px #c0c0c0;
+      }
+    
+      .wwp-card2:hover {
+        transform: scale(1.03) rotate(-1deg);
+        box-shadow: 0 8px 16px #c0c0c0;
+      }
+    
+      .wwp-overlay {
+        background: linear-gradient(120deg, rgba(0,0,0,0.55) 60%, rgba(0,0,0,0.55) 60%);
+        color: #fff;
+        padding: 32px 24px 18px 24px;
+        border-radius: 0 0 18px 18px;
+        width: 100%;
+        min-height: 100px;
+        font-family: 'Segoe UI', 'Arial', 'Trebuchet MS', 'Comic Sans MS', cursive, sans-serif;
+      }
+    
+      .wwp-overlay h4 {
+        font-family: 'Bree Serif', 'Segoe UI', serif;
+        font-size: 1.35rem;
+        font-weight: bold;
+        margin-bottom: 10px;
+        color: #ffef96;
+        text-shadow: 0 2px 8px #000;
+      }
+    
+      .wwp-overlay p {
+        font-size: 1.08rem;
+        color: #fff;
+        margin-bottom: 0;
+        text-shadow: 0 1px 4px #000;
+      }
+    
+    
+      @media (max-width: 900px) {
+        .wwp-card { min-height: 160px; height: 180px; }
+        .wwp-overlay { padding: 18px 10px 10px 10px; }
+      }
+    
+      @media (max-width: 700px) {
+        .what-we-provide-container { padding: 8px 2px; }
+        .wwp-row { flex-direction: column; gap: 0; }
+        .wwp-card { margin: 0 0 18px 0; }
+        .wwp-title { font-size: 1.3rem; }
+      }
+
+      .container4 {
+        border: 2px solid #ccc;
+        border-radius: 12px;
+        padding: 2rem;
+        max-width: 100vw;
+        width:80%;
+        margin: auto;
+        position: relative;
+        background-image: url('../Image/hb.jpg');
+        background-size: cover;
+        background-position: center;
+      }
+
+    .header4 {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 2rem;
+    }
+
+    .text-left h1 {
+      font-size: 1.5rem;
+      font-weight: 600;
+    }
+
+    .text-left p {
+      margin-top: 0.5rem;
+      font-size: 0.95rem;
+      color: #555;
+      max-width: 350px;
+    }
+
+    .bg-img {
+      font-family: monospace;
+      font-size: 1.2rem;
+      font-weight: bold;
+      margin-top: 1rem;
+    }
+
+    .contact {
+      font-size: 0.8rem;
+      text-align: right;
+      line-height: 1.4;
+    }
+
+    .cta-box {
+      border: 2px solid #444;
+      border-radius: 8px;
+      padding: 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+  
+    }
+
+    .cta-box p {
+      font-size: 1rem;
+      font-weight: 500;
+    }
+
+    .cta-box button {
+      padding: 0.6rem 1.2rem;
+      background-color: #e9f5ff;
+      border: 2px solid #000;
+      border-radius: 50px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .cta-box button:hover {
+      background-color: #000;
+      color: #fff;
+    }
+
+    /* Responsive */
+    @media (max-width: 600px) {
+      .cta-box {
+        flex-direction: column;
+        gap: 0.8rem;
+        text-align: center;
+      }
+
+      .header {
+        flex-direction: column;
+        gap: 1rem;
+        align-items: flex-start;
+      }
+
+      .contact {
+        text-align: left;
+      }
+    }
+
+    .schedule-call-container {
+        max-width: 100vw;
+        margin: 90px auto 60px auto;
+        padding: 0;
+        width: 80%;
+      
+      }
+      
+      .schedule-call-bg {
+        background-image: url('../Image/bglt.jpg');
+        background-size: cover;
+        background-position: center;
+        min-height: 320px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 4px 24px rgba(0,0,0,0.13);
+        position: relative;
+        overflow: hidden;
+        border-radius: 18px;
+      }
+     
+      .schedule-call-bg::before {
+        content: '';
+        position: absolute;
+        top: 0; left: 0; right: 0; bottom: 0;
+        background: linear-gradient(120deg, rgba(0,0,0,0.55) 60%, rgba(0,0,0,0.35) 100%);
+        z-index: 1;
+      }
+    
+      .schedule-call-content {
+        position: relative;
+        z-index: 2;
+        color: #fff;
+        text-align: center;
+        padding: 48px 32px;
+        max-width: 600px;
+        margin: 0 auto;
+      }
+    
+      .schedule-call-content h2 {
+        font-family: 'Bree Serif', 'Segoe UI', serif;
+        font-size: 2.1rem;
+        font-weight: bold;
+        margin-bottom: 18px;
+        color: #ffef96;
+        text-shadow: 0 2px 8px #000;
+      }
+    
+      .schedule-call-content p {
+        font-size: 1.15rem;
+        margin-bottom: 28px;
+        color: #fff;
+        text-shadow: 0 1px 4px #000;
+        font-family: 'Segoe UI', 'Arial', 'Trebuchet MS', 'Comic Sans MS', cursive, sans-serif;
+      }
+    
+      .schedule-call-btn {
+        display: inline-block;
+        background: #222;
+        color: #fff;
+        font-size: 1.15rem;
+        font-weight: bold;
+        border-radius: 28px;
+        padding: 14px 38px;
+        text-decoration: none;
+        box-shadow: 0 2px 12px rgba(32, 31, 31, 0.18);
+        transition: background 0.2s, box-shadow 0.2s, color 0.2s;
+        letter-spacing: 1px;
+      }
+   
+      .schedule-call-btn:hover {
+        background: #444;
+        color: #ffef96;
+        box-shadow: 0 6px 24px rgba(32, 31, 31, 0.28);
+      }
+   
+      @media (max-width: 900px) {
+        .schedule-call-content { padding: 32px 10px; }
+        .schedule-call-bg { min-height: 220px; }
+        .schedule-call-content h2 { font-size: 1.3rem; }
+        .schedule-call-content p { font-size: 1rem; }
+      }
+      
+    .footer-section{
+            background:#000;
+             color:#fff; 
+             padding: 40px 0 0 0;
+        }
+       
+      .footer-flex {
+         display: flex;
+         flex-wrap: wrap;
+         justify-content: space-evenly;
+         align-items: flex-start;
+         max-width: 1200px;
+         margin-left: 16%;
+        }
+  
+        .footer-col {
+          flex: 1;
+          min-width: 180px;
+          margin-bottom: 30px;
+        }
+        
+      .footer-logo-col {
+         min-width: 220px;
+         margin-bottom: 50px;
+         display: flex;
+         align-items: center;
+         justify-content: center;
+         padding-right: 100px;
+        }
+ 
+     .footer-logo-img {
+           height: 60px;
+           margin-bottom: 12px;
+        }
+ 
+        .footer-title {
+            color: #ffef96;
+            font-family: 'Times New Roman',serif;
+            font-weight: bold;
+        }
+  
+        .footer-tagline {
+            font-style: italic;
+            color: #ccc;
+            margin-top: 8px;
+        }
+  
+        .footer-links-title, .footer-contact-title {
+              color: #ffef96;
+              font-size: 1.3rem;
+              margin-bottom: 16px;
+        }
+  
+        .footer-links-list, .footer-contact-list {
+            list-style: none;
+            padding: 0;
+            color: #fff;
+        }
+  
+        .footer-links-list li, .footer-contact-list li {
+            margin-bottom: 8px;
+        }
+  
+        .footer-link {
+            color: #fff;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+  
+      .footer-copyright {
+          text-align: center;
+          color: #aaa;
+          font-size: 0.98rem;
+          border-top: 1px solid #222;
+          margin-top: 24px;
+          padding: 0 0 8px 0;
+        }
+  
+        .developer-details {
+           background: #181818;
+           color: #fff;
+           padding: 32px 0 24px 0;
+           text-align: center;
+       }
+ 
+       .developer-details-inner {
+           display: flex;
+           flex-direction: column;
+           align-items: center;
+           gap: 10px;
+       }
+  
+       .developer-by {
+         font-size: 1.15rem;
+         font-weight: 500;
+         letter-spacing: 0.5px;
+      }
+  
+      .developer-name {
+        font-size: 1.35rem;
+        font-weight: bold;
+        color: #ffef96;
+     }
+  
+     .developer-socials {
+        display: flex;
+        gap: 18px;
+        margin: 8px 0;
+  }
+ 
+    .developer-social-icon {
+      color: #000;
+      background: #fff;
+      border-radius: 50%;
+      width: 36px;
+      height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 8px #bfc9d1;
+      transition: background 0.2s, transform 0.2s;
+      font-size: 1.1rem;
+    }
+
+    .developer-social-icon:hover {
+       background: #ffef96;
+       color: #222;
+       transform: scale(1.08);
+    }
+  
+    .developer-role {
+        font-size: 1.08rem;
+        color: #ffef96;
+        font-weight: 500;
+        padding-bottom: 40px;
+    }
+
+
+    </style>
+</head>
+<body>
+    <!-- Navbar from home.html -->
+    <nav class="navbar-custom">
+      <div class="navbar-content">
+        <div class="logo">
+          <img src="../Image/logo.png" alt="Logo" height="48" style="vertical-align:middle;">
+          <span class="logo-text">Radhe Builders</span>
+        </div>
+         <div class="nav-links">
+          <a href="home.html" class="nav-link">Home</a>
+          <a href="about.html" class="nav-link">About Us</a>
+          <a href="service.html" class="nav-link">Services</a>
+          <a href="contact.html" class="nav-link">Contact</a>
+        </div>
+        <button class="emergency-btn" onclick="alert('Emergency!')">Emergency</button>
+      </div>
+    </nav>
+    <div class="spacer-80"></div>
+
+    <h1 class="hh1">Services that we offer!!!!</h1>
+    <div class="container service-container" style="max-width:1170px; margin:60px auto 80px auto;">
+      <div class="row">
+      
+      
+        <!-- First Row -->
+        <div class="col-md-6 d-flex align-items-stretch service-card">
+          <div class="card w-100">
+            <div class="card-body">
+              <h5 class="card-title florence">Radhe Florence</h5>
+              <p class="card-text">A premium 3.5 BHK Bungalow project by Radhe Builders, Surat.<br>Avg. Price: Rs.2.07k/sq.ft | Sizes: 1400 sq.ft. | Ready to Move. Experience luxury living with modern amenities and prime location.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6 d-flex align-items-stretch service-card">
+          <div class="card w-100">
+            <div class="card-body">
+              <h5 class="card-title parisar">Radhe Parisar</h5>
+              <p class="card-text">A premium 2 BHK Apartment project by Radhe Builders, Surat.<br>Avg. Price: Rs.1.45k/sq.ft | Sizes: 950 sq.ft. | Under Construction. Modern design, spacious living, and excellent connectivity.</p>
+            </div>
+          </div>
+        </div>
+      
+      
+        <!-- Second Row -->
+        <div class="col-md-6 d-flex align-items-stretch service-card">
+          <div class="card w-100">
+            <div class="card-body">
+              <h5 class="card-title sanidhya">Radhe Sanidhya</h5>
+              <p class="card-text">A premium 4 BHK Villa project by Radhe Builders, Surat.<br>Avg. Price: Rs.2.85k/sq.ft | Sizes: 2100 sq.ft. | Ready to Move. Luxury villas with private gardens and top-class amenities.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6 d-flex align-items-stretch service-card">
+          <div class="card w-100">
+            <div class="card-body">
+              <h5 class="card-title earth">Radhe Earth Heights</h5>
+              <p class="card-text">A premium Commercial Space project by Radhe Builders, Surat.<br>Avg. Price: Rs.3.10k/sq.ft | Sizes: 600-2000 sq.ft. | Possession Soon. Ideal for offices, showrooms, and retail businesses.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+   
+     <!-- Second Container: Service Images and Pricing -->
+    
+    <div class="container service-gallery-container">
+      <div class="row align-items-center">
+        <div class="col-md-3 col-12 mb-3 mb-md-0">
+          <img src="../Image/home1.jpg" alt="Radhe Florence" class="service-gallery-img">
+        </div>
+        <div class="col-md-3 col-12 mb-3 mb-md-0">
+          <img src="../Image/home2.jpg" alt="Radhe Parisar" class="service-gallery-img">
+        </div>
+        <div class="col-md-3 col-12 mb-3 mb-md-0">
+          <img src="../Image/home3.jpg" alt="Radhe Sanidhya" class="service-gallery-img">
+        </div>
+        <div class="col-md-3 col-12 d-flex flex-column align-items-center justify-content-center">
+          <div class="service-gallery-text">
+            <h4>Discover More With Us</h4>
+            <p>Explore our premium projects and find the perfect space for your family or business.</p>
+            <a href="#" class="btn btn-dark service-pricing-btn">View Our Pricing</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Third Container: What We Provide -->
+    <div class="container what-we-provide-container">
+      <h2 class="wwp-title">What We Provide</h2>
+      <div class="row wwp-row">
+    
+    
+        <!-- Part 1 -->
+        <div class="col-md-6 wwp-card" style="background-image: url('../Image/ma1.jpg');">
+          <div class="wwp-overlay">
+            <h4>Modern Architecture</h4>
+            <p>Innovative and elegant designs that blend comfort with style, ensuring every project stands out.</p>
+          </div>
+        </div>
+     
+     
+        <!-- Part 2 (moved to first row) -->
+        <div class="col-md-6 wwp-card2" style="background-image: url('../Image/qc.jpg');">
+          <div class="wwp-overlay">
+            <h4>Quality Construction</h4>
+            <p>We use the best materials and skilled professionals to deliver safe, durable, and beautiful spaces.</p>
+          </div>
+        </div>
+      </div>
+      <div class="row wwp-row">
+    
+    
+        <!-- Part 3 -->
+        <div class="col-md-6 wwp-card2" style="background-image: url('../Image/pl1.jpg');">
+          <div class="wwp-overlay">
+            <h4>Prime Locations</h4>
+            <p>All our projects are located in well-connected, desirable areas for your convenience and lifestyle.</p>
+          </div>
+        </div>
+    
+    
+        <!-- Part 4 -->
+        <div class="col-md-6 wwp-card" style="background-image: url('../Image/cs.jpg');">
+          <div class="wwp-overlay">
+            <h4>Customer Support</h4>
+            <p>From inquiry to possession and beyond, our team is always here to help you at every step.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  
+  <body>
+  <div class="container4">
+    <div class="header4">
+      <div class="text-left">
+        <h1>Radhe<br>Builders<br>Surat - 388001</h1>
+        <p style="text-align: justify;">Since 1983, RADHE BUILDERS has been a trusted name in the real estate industry of Gujarat. We specialize in developing premium residential properties.</p>
+      </div>
+      <div class="contact">
+        <strong>Radhe Florence<br>Radhe Parisar<br> Radhe Sanidhya <br> Radhe Earth Heights</strong>
+
+      </div>
+    </div>
+
+    <div class="cta-box" style="background-color: #aaa;">
+      <p>Got a space in need of a refresh?</p>
+      <button onclick="scheduleCall()">Schedule a Call</button>
+    </div>
+  </div>
+
+
+  <div class="container schedule-call-container">
+      <div class="schedule-call-bg">
+        <div class="schedule-call-content">
+          <h2>Ready to Start Your Dream Project?</h2>
+          <p>Let Radhe Builders help you turn your vision into reality. Our team is here to guide you every step of the way, from planning to possession. Let's talk with us today and take the first step toward your new home or business space!</p>
+          <a href="#" class="schedule-call-btn">Let's Talk</a>
+        </div>
+      </div>
+    </div>
+ 
+<footer class="footer-section" >
+  <div class="container footer-flex" style="height: 355px;">
+    <!-- Logo, Name, Tagline -->
+    <div class="footer-col footer-logo-col" style="padding-top: 105px;">
+        <div>
+      <img src="../Image/logo.png" alt="Patel Perfume Logo" class="footer-logo-img" >
+            </div>
+            <div>
+      <h3 class="footer-title">Radhe Builders</h3>
+      <p class="footer-tagline">We Build What You Imagine<br>Since 1983</p></div>
+    </div>
+    <!-- Quick Links -->
+    <div class="footer-col footer-links-col"  style="padding-top: 105px;">
+      <h4 class="footer-links-title">Quick Links</h4>
+      <ul class="footer-links-list">
+        <li><a href="home.html" class="footer-link">Home</a></li>
+        <li><a href="about.html" class="footer-link">About Us</a></li>
+        <li><a href="service.html" class="footer-link">Services</a></li>
+        <li><a href="#" class="footer-link">trust & Certifications</a></li>
+        <li><a href="contact.html" class="footer-link">Contact</a></li>
+      </ul>
+    </div>
+    <!-- Contact Us -->
+    <div class="footer-col footer-contact-col"  style="padding-top: 105px;">
+      <h4 class="footer-contact-title">Contact Us</h4>
+      <ul class="footer-contact-list">
+        <li>Surat, Gujarat 388001</li>
+        <li>+91 12345 67890</li>
+        <li>radhebuilders12@gmail.com</li>
+        <li>www.radhebuilders.com</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-copyright">&copy; 2025 Radhe Builders. All rights reserved.</div>
+  
+  
+
+</footer>
+   
+</body>
+</html>

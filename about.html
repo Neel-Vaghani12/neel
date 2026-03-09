@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Radhe Builders</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+   
+   
+   <style>
+     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+     body { font-family: 'Segoe UI', Arial, sans-serif; background: #fff; color: #222; }
+     a { text-decoration: none; color: inherit; }
+     img { max-width: 100%; display: block; }
+
+     .navbar-custom {
+       position: fixed; top: 0; left: 0; width: 100vw; background: rgba(0,0,0,0.85);
+       z-index: 100; box-shadow: 0 2px 8px rgba(0,0,0,0.08); padding: 0.5rem 0; margin-top: 20px;
+     }
+     .navbar-content {
+       display: flex; align-items: center; justify-content: space-between;
+       max-width: 1200px; margin: 0 auto; padding: 0 2rem;
+     }
+     .logo { display: flex; align-items: center; gap: 0.75rem; }
+     .logo-text {
+       color: #fff; font-size: 1.5rem; font-weight: bold; letter-spacing: 1px;
+       text-shadow: 0 1px 4px rgba(0,0,0,0.3);
+     }
+     .nav-links { display: flex; gap: 1.5rem; margin-left: 2rem; }
+     .nav-link {
+       color: #fff; font-size: 1.1rem; font-weight: 500; text-decoration: none;
+       padding: 6px 18px; border-radius: 16px; transition: background 0.3s, color 0.3s, box-shadow 0.3s;
+     }
+     .nav-link:hover, .nav-link.active {
+       background: #ffef96; color: #222; box-shadow: 0 2px 8px rgba(255,239,150,0.18);
+     }
+     .emergency-btn {
+       background: #e53935; color: #fff; border: none; border-radius: 24px;
+       padding: 0.6rem 1.5rem; font-size: 1.1rem; font-weight: bold; cursor: pointer;
+       box-shadow: 0 2px 8px rgba(229,57,53,0.15); transition: background 0.2s, box-shadow 0.2s; margin-left: 2rem;
+     }
+     .emergency-btn:hover { background: #b71c1c; box-shadow: 0 4px 16px rgba(229,57,53,0.25); }
+
+     .he1 {
+       font-size: 48px; text-align: center; margin-top: 130px; font-style: oblique; color: #3f3c3c;
+     }
+     .container {
+       display: flex; justify-content: center; align-items: center; width: 80%; margin-left: 10%; height: 460px; padding-bottom: 100px;
+     }
+     .img1 {
+       width: 100%; height: 180px; object-fit: cover; border-radius: 12px; box-shadow: 0 2px 8px #ccc;
+     }
+     .p1 {
+       text-align: justify; padding-left: 60px; color: #2a2828; font-style: oblique; font-size: 22px;
+     }
+     .clr { color: #000; font-size: 28px; }
+     .container2 {
+       width: 80%; margin-left: 10%; padding-top: 40px;
+     }
+     .bgcol { width: 100%; background: #000; }
+     .para1 { margin-top: 12px; font-size: 18px; color: #fff; }
+     .view {
+       display: inline-block; background: #ffef96; color: #222; font-weight: bold; font-size: 1.2rem;
+       padding: 14px 38px; border-radius: 28px; text-decoration: none; box-shadow: 0 2px 8px rgba(255,239,150,0.18); transition: background 0.2s;
+     }
+     .ssicon {
+       color: #000; background: #fff; border-radius: 50%; width: 38px; height: 38px; display: flex; align-items: center; justify-content: center;
+       box-shadow: 0 2px 8px #bfc9d1; transition: background 0.2s, transform 0.2s; font-size: 1.2rem;
+     }
+     .ft-a { color: #fff; text-decoration: none; }
+     .slh3 { color: #222; font-size: 1.3rem; margin-bottom: 18px; }
+     .slp2 { color: #666; font-size: 1rem; }
+     .sales-overview-card {
+       flex: 1 1 320px; max-width: 400px; background: #fff; border-radius: 16px; box-shadow: 0 2px 12px #eee; padding: 32px 24px; margin: 0 12px;
+       transition: transform 0.22s cubic-bezier(.4,0,.2,1), box-shadow 0.22s cubic-bezier(.4,0,.2,1); will-change: transform, box-shadow;
+     }
+     .sales-overview-card:hover {
+       transform: translateY(-10px) scale(1.04); box-shadow: 0 8px 32px 0 rgba(44,62,80,0.18), 0 2px 12px #eee; z-index: 2;
+     }
+     .team-card {
+       background: #fff; border-radius: 16px; box-shadow: 0 2px 12px #eee; width: 260px; padding: 24px 18px 18px 18px;
+       display: flex; flex-direction: column; align-items: center; transition: transform 0.22s cubic-bezier(.4,0,.2,1), box-shadow 0.22s cubic-bezier(.4,0,.2,1); will-change: transform, box-shadow;
+     }
+     .team-card:hover {
+       transform: translateY(-10px) scale(1.04); box-shadow: 0 8px 32px 0 rgba(44,62,80,0.18), 0 2px 12px #eee; z-index: 2;
+     }
+     .footer-section { background: #000; color: #fff; padding: 40px 0 0 0; }
+     .footer-copyright { text-align: center; color: #aaa; font-size: 0.98rem; border-top: 1px solid #222; margin-top: 24px; padding: 0 0 8px 0; }
+
+     /* Animation */
+     .fade-in { opacity: 0; transform: translateX(-80px) scale(0.95); filter: blur(8px); transition: opacity 1s cubic-bezier(0.4,0,0.2,1), transform 1s cubic-bezier(0.4,0,0.2,1), filter 1s cubic-bezier(0.4,0,0.2,1); }
+     .fade-in.show { opacity: 1; transform: translateX(0) scale(1); filter: blur(0); }
+
+     @media (max-width: 1000px) {
+       .navbar-content { max-width: 98vw; padding: 0 1vw; }
+       .container, .container2 { width: 98vw; margin-left: 0; padding-left: 0; padding-right: 0; }
+       .img1 { height: 120px; }
+       .p1 { padding-left: 0; font-size: 1rem; }
+     }
+     @media (max-width: 700px) {
+       .navbar-content { flex-direction: column; gap: 10px; padding: 0 0.5rem; }
+       .nav-links { margin-left: 0; gap: 0.7rem; }
+       .emergency-btn { margin-left: 0; margin-top: 8px; }
+       .container, .container2 { flex-direction: column; gap: 24px; height: auto; }
+       .team-card, .sales-overview-card { width: 100%; max-width: 98vw; margin: 0 0 24px 0; }
+     }
+   </style>
+</head>
+ <body>
+                
+  <nav class="navbar-custom">
+      <div class="navbar-content">
+        <div class="logo">
+          <img src="../Image/logo.png" alt="Logo" height="48" style="vertical-align:middle;">
+          <span class="logo-text">Radhe Builders</span>
+          </div>
+         <div class="nav-links">
+          <a href="home.html" class="nav-link">Home</a>
+          <a href="about.html" class="nav-link">About Us</a>
+          <a href="service.html" class="nav-link">Services</a>
+          <a href="contact.html" class="nav-link">Contact</a>
+        </div>
+        <button class="emergency-btn" onclick="alert('Emergency!')">Emergency</button>
+      </div>
+    </nav>
+
+
+
+    <div style="height:80px;"></div>
+    <div>
+      <h1 class="he1 fade-in">What We Do!</h1>
+      </div>
+
+
+
+       <div class="container fade-in">
+        <img src="../Image/first.jpg" alt="Image 1" class="img1" style="height: auto; max-height: 100%; align-self: stretch; object-fit: cover;">
+        <p class="p1"><span class="clr">We helped more than half a million people to find the home of their dreams.</span><br>
+    Founded in 1999, Home&Flats has carved niche for itself in the real estate market ever the past 25
+     years by specializing in the sale and rental of houses and flats, with a steadfast commitment to 
+     providing exceptional customer service and leveraging the latest in property technology the company
+      has grown from a independent local agency to a renowned real estate leader</p>
+      </div>
+    
+
+<div class="bgcol">
+      <div class="container2">
+        <div>
+          <h1 class="he1 fade-in" style="margin-top: 50px; color: #fff;">Book Your Dream House Immediately!!!</h1>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 32px; margin-top: 40px;">
+          <div style="flex: 1 1 220px; max-width: 260px; text-align: center;">
+            <img src="../Image/bnl.jpg" alt="Ceramic 1" class="img1" >
+            <p class="para1">Radhe Bungalow</p>
+          </div>
+          <div style="flex: 1 1 220px; max-width: 260px; text-align: center;">
+            <img src="../Image/aprt1.jpg" alt="Ceramic 2" class="img1" >
+            <p class="para1">Radhe Apartment</p>
+          </div>
+          <div style="flex: 1 1 220px; max-width: 260px; text-align: center;">
+            <img src="../Image/snd.jpg" alt="Ceramic 3" class="img1" >
+            <p class="para1">Radhe Sanidhya</p>
+          </div>
+        </div>
+        <div style="margin-top: 36px; text-align: center;">
+          <p style="font-size: 17px; color: #FFF; max-width: 700px; margin: 0 auto 18px auto;">Radhe Builders was 
+
+            established with the aim to change the face of the real estate market. The company has rapidly grown to
+             transform itself into a known name in the real estate domain by constantly working on the principles of entrepreneurial
+             spirit, talent and a deep sense of commitment to community. </p>
+          <a href="#products" class="view" style="margin-bottom: 60px;">View All Products</a>
+        </div>
+      </div>
+      </div>
+
+      
+      
+      <div class="container2">
+        <h1 class="he1 fade-in" style="margin-top: 100px;">Management team</h1>
+        <div style="display: flex; flex-direction: column; gap: 32px; margin-top: 40px; align-items: center;">
+          <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 32px;">
+            <!-- Card 1 -->
+            <div class="team-card">
+              <img src="../Image/ceo2.jpeg" alt="Amit Patel" style="width: 90px; height: 90px; border-radius: 50%; object-fit: cover; box-shadow: 0 2px 8px #ccc;">
+              <h3 style="margin: 16px 0 4px 0; font-size: 1.2rem; color: #222;">Amit Patel</h3>
+              <p style="color: #888; font-size: 1rem; margin-bottom: 16px; text-align: center;">CEO</p>
+              <div style="margin-top: auto; display: flex; gap: 16px;">
+                <!-- Twitter -->
+                <a href="#" title="Twitter" class="ssicon" >
+                  <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M24 4.557a9.83 9.83 0 0 1-2.828.775 4.932 4.932 0 0 0 2.165-2.724c-.951.564-2.005.974-3.127 1.195A4.916 4.916 0 0 0 16.616 3c-2.717 0-4.92 2.206-4.92 4.924 0 .386.045.763.127 1.124C7.728 8.807 4.1 6.884 1.671 3.965c-.423.722-.666 1.561-.666 2.475 0 1.708.87 3.216 2.188 4.099a4.904 4.904 0 0 1-2.229-.616c-.054 2.281 1.581 4.415 3.949 4.89a4.936 4.936 0 0 1-2.224.084c.627 1.956 2.444 3.377 4.6 3.417A9.867 9.867 0 0 1 0 21.543a13.94 13.94 0 0 0 7.548 2.209c9.057 0 14.009-7.496 14.009-13.986 0-.21 0-.423-.016-.634A9.936 9.936 0 0 0 24 4.557z"/></svg>
+                </a>
+                <!-- LinkedIn -->
+                <a href="#" title="LinkedIn" class="ssicon" >
+                  <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.761 0 5-2.239 5-5v-14c0-2.761-2.239-5-5-5zm-11 19h-3v-10h3v10zm-1.5-11.268c-.966 0-1.75-.784-1.75-1.75s.784-1.75 1.75-1.75 1.75.784 1.75 1.75-.784 1.75-1.75 1.75zm15.5 11.268h-3v-5.604c0-1.337-.025-3.063-1.868-3.063-1.868 0-2.154 1.459-2.154 2.967v5.7h-3v-10h2.881v1.367h.041c.401-.761 1.379-1.563 2.841-1.563 3.039 0 3.6 2.001 3.6 4.601v5.595z"/></svg>
+                </a>
+                <!-- GitHub -->
+                <a href="#" title="GitHub" class="ssicon" >
+                  <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577v-2.234c-3.338.726-4.033-1.415-4.033-1.415-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.085 1.84 1.237 1.84 1.237 1.07 1.834 2.809 1.304 3.495.997.108-.775.418-1.305.762-1.605-2.665-.304-5.466-1.332-5.466-5.931 0-1.31.469-2.381 1.236-3.221-.124-.303-.535-1.523.117-3.176 0 0 1.008-.322 3.301 1.23a11.52 11.52 0 0 1 3.003-.404c1.018.005 2.045.138 3.003.404 2.291-1.553 3.297-1.23 3.297-1.23.653 1.653.242 2.873.119 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.803 5.625-5.475 5.921.43.372.823 1.102.823 2.222v3.293c0 .322.218.694.825.576C20.565 21.796 24 17.297 24 12c0-6.63-5.37-12-12-12z"/></svg>
+                </a>
+              </div>
+            </div>
+        
+        
+            <!-- Card 2 -->
+            <div class="team-card">
+              <img src="../Image/md2.jpg" alt="Priya Shah" style="width: 90px; height: 90px; border-radius: 50%; object-fit: cover; box-shadow: 0 2px 8px #ccc;">
+              <h3 style="margin: 16px 0 4px 0; font-size: 1.2rem; color: #222;">Priya Shah</h3>
+              <p style="color: #888; font-size: 1rem; margin-bottom: 16px;">Managing Director</p>
+              <div style="margin-top: auto; display: flex; gap: 16px;">
+                <!-- Twitter -->
+                <a href="#" title="Twitter" class="ssicon" >
+                  <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M24 4.557a9.83 9.83 0 0 1-2.828.775 4.932 4.932 0 0 0 2.165-2.724c-.951.564-2.005.974-3.127 1.195A4.916 4.916 0 0 0 16.616 3c-2.717 0-4.92 2.206-4.92 4.924 0 .386.045.763.127 1.124C7.728 8.807 4.1 6.884 1.671 3.965c-.423.722-.666 1.561-.666 2.475 0 1.708.87 3.216 2.188 4.099a4.904 4.904 0 0 1-2.229-.616c-.054 2.281 1.581 4.415 3.949 4.89a4.936 4.936 0 0 1-2.224.084c.627 1.956 2.444 3.377 4.6 3.417A9.867 9.867 0 0 1 0 21.543a13.94 13.94 0 0 0 7.548 2.209c9.057 0 14.009-7.496 14.009-13.986 0-.21 0-.423-.016-.634A9.936 9.936 0 0 0 24 4.557z"/></svg>
+                </a>
+                <!-- LinkedIn -->
+                <a href="#" title="LinkedIn" class="ssicon" >
+                  <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.761 0 5-2.239 5-5v-14c0-2.761-2.239-5-5-5zm-11 19h-3v-10h3v10zm-1.5-11.268c-.966 0-1.75-.784-1.75-1.75s.784-1.75 1.75-1.75 1.75.784 1.75 1.75-.784 1.75-1.75 1.75zm15.5 11.268h-3v-5.604c0-1.337-.025-3.063-1.868-3.063-1.868 0-2.154 1.459-2.154 2.967v5.7h-3v-10h2.881v1.367h.041c.401-.761 1.379-1.563 2.841-1.563 3.039 0 3.6 2.001 3.6 4.601v5.595z"/></svg>
+                </a>
+                <!-- GitHub -->
+                <a href="#" title="GitHub" class="ssicon" >
+                  <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577v-2.234c-3.338.726-4.033-1.415-4.033-1.415-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.085 1.84 1.237 1.84 1.237 1.07 1.834 2.809 1.304 3.495.997.108-.775.418-1.305.762-1.605-2.665-.304-5.466-1.332-5.466-5.931 0-1.31.469-2.381 1.236-3.221-.124-.303-.535-1.523.117-3.176 0 0 1.008-.322 3.301 1.23a11.52 11.52 0 0 1 3.003-.404c1.018.005 2.045.138 3.003.404 2.291-1.553 3.297-1.23 3.297-1.23.653 1.653.242 2.873.119 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.803 5.625-5.475 5.921.43.372.823 1.102.823 2.222v3.293c0 .322.218.694.825.576C20.565 21.796 24 17.297 24 12c0-6.63-5.37-12-12-12z"/></svg>
+                </a>
+              </div>
+            </div>
+       
+       
+            <!-- Card 3 -->
+            <div class="team-card">
+              <img src="../Image/ca.jpg" alt="Rahul Mehta" style="width: 90px; height: 90px; border-radius: 50%; object-fit: cover; box-shadow: 0 2px 8px #ccc;">
+              <h3 style="margin: 16px 0 4px 0; font-size: 1.2rem; color: #222;">Rahul Mehta</h3>
+              <p style="color: #888; font-size: 1rem; margin-bottom: 16px;">Chief Architect</p>
+              <div style="margin-top: auto; display: flex; gap: 16px;">
+                <!-- Twitter -->
+                <a href="#" title="Twitter" class="ssicon" >
+                  <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M24 4.557a9.83 9.83 0 0 1-2.828.775 4.932 4.932 0 0 0 2.165-2.724c-.951.564-2.005.974-3.127 1.195A4.916 4.916 0 0 0 16.616 3c-2.717 0-4.92 2.206-4.92 4.924 0 .386.045.763.127 1.124C7.728 8.807 4.1 6.884 1.671 3.965c-.423.722-.666 1.561-.666 2.475 0 1.708.87 3.216 2.188 4.099a4.904 4.904 0 0 1-2.229-.616c-.054 2.281 1.581 4.415 3.949 4.89a4.936 4.936 0 0 1-2.224.084c.627 1.956 2.444 3.377 4.6 3.417A9.867 9.867 0 0 1 0 21.543a13.94 13.94 0 0 0 7.548 2.209c9.057 0 14.009-7.496 14.009-13.986 0-.21 0-.423-.016-.634A9.936 9.936 0 0 0 24 4.557z"/></svg>
+                </a>
+                <!-- LinkedIn -->
+                <a href="#" title="LinkedIn" class="ssicon" >
+                  <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.761 0 5-2.239 5-5v-14c0-2.761-2.239-5-5-5zm-11 19h-3v-10h3v10zm-1.5-11.268c-.966 0-1.75-.784-1.75-1.75s.784-1.75 1.75-1.75 1.75.784 1.75 1.75-.784 1.75-1.75 1.75zm15.5 11.268h-3v-5.604c0-1.337-.025-3.063-1.868-3.063-1.868 0-2.154 1.459-2.154 2.967v5.7h-3v-10h2.881v1.367h.041c.401-.761 1.379-1.563 2.841-1.563 3.039 0 3.6 2.001 3.6 4.601v5.595z"/></svg>
+                </a>
+                <!-- GitHub -->
+                <a href="#" title="GitHub" class="ssicon" >
+                  <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577v-2.234c-3.338.726-4.033-1.415-4.033-1.415-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.085 1.84 1.237 1.84 1.237 1.07 1.834 2.809 1.304 3.495.997.108-.775.418-1.305.762-1.605-2.665-.304-5.466-1.332-5.466-5.931 0-1.31.469-2.381 1.236-3.221-.124-.303-.535-1.523.117-3.176 0 0 1.008-.322 3.301 1.23a11.52 11.52 0 0 1 3.003-.404c1.018.005 2.045.138 3.003.404 2.291-1.553 3.297-1.23 3.297-1.23.653 1.653.242 2.873.119 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.803 5.625-5.475 5.921.43.372.823 1.102.823 2.222v3.293c0 .322.218.694.825.576C20.565 21.796 24 17.297 24 12c0-6.63-5.37-12-12-12z"/></svg>
+                </a>
+              </div>
+            </div>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 32px;">
+         
+         
+            <!-- Card 4 -->
+            <div class="team-card">
+              <img src="../Image/re2.jpeg" alt="Sneha Desai" style="width: 90px; height: 90px; border-radius: 50%; object-fit: cover; box-shadow: 0 2px 8px #ccc;">
+              <h3 style="margin: 16px 0 4px 0; font-size: 1.2rem; color: #222;">Sneha Desai</h3>
+              <p style="color: #888; font-size: 1rem; margin-bottom: 16px;">Finance Head</p>
+              <div style="margin-top: auto; display: flex; gap: 16px;">
+                <!-- Twitter -->
+                <a href="#" title="Twitter" class="ssicon">
+                  <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M24 4.557a9.83 9.83 0 0 1-2.828.775 4.932 4.932 0 0 0 2.165-2.724c-.951.564-2.005.974-3.127 1.195A4.916 4.916 0 0 0 16.616 3c-2.717 0-4.92 2.206-4.92 4.924 0 .386.045.763.127 1.124C7.728 8.807 4.1 6.884 1.671 3.965c-.423.722-.666 1.561-.666 2.475 0 1.708.87 3.216 2.188 4.099a4.904 4.904 0 0 1-2.229-.616c-.054 2.281 1.581 4.415 3.949 4.89a4.936 4.936 0 0 1-2.224.084c.627 1.956 2.444 3.377 4.6 3.417A9.867 9.867 0 0 1 0 21.543a13.94 13.94 0 0 0 7.548 2.209c9.057 0 14.009-7.496 14.009-13.986 0-.21 0-.423-.016-.634A9.936 9.936 0 0 0 24 4.557z"/></svg>
+                </a>
+                <!-- LinkedIn -->
+                <a href="#" title="LinkedIn" class="ssicon">
+                  <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.761 0 5-2.239 5-5v-14c0-2.761-2.239-5-5-5zm-11 19h-3v-10h3v10zm-1.5-11.268c-.966 0-1.75-.784-1.75-1.75s.784-1.75 1.75-1.75 1.75.784 1.75 1.75-.784 1.75-1.75 1.75zm15.5 11.268h-3v-5.604c0-1.337-.025-3.063-1.868-3.063-1.868 0-2.154 1.459-2.154 2.967v5.7h-3v-10h2.881v1.367h.041c.401-.761 1.379-1.563 2.841-1.563 3.039 0 3.6 2.001 3.6 4.601v5.595z"/></svg>
+                </a>
+                <!-- GitHub -->
+                <a href="#" title="GitHub" class="ssicon">
+                  <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577v-2.234c-3.338.726-4.033-1.415-4.033-1.415-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.085 1.84 1.237 1.84 1.237 1.07 1.834 2.809 1.304 3.495.997.108-.775.418-1.305.762-1.605-2.665-.304-5.466-1.332-5.466-5.931 0-1.31.469-2.381 1.236-3.221-.124-.303-.535-1.523.117-3.176 0 0 1.008-.322 3.301 1.23a11.52 11.52 0 0 1 3.003-.404c1.018.005 2.045.138 3.003.404 2.291-1.553 3.297-1.23 3.297-1.23.653 1.653.242 2.873.119 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.803 5.625-5.475 5.921.43.372.823 1.102.823 2.222v3.293c0 .322.218.694.825.576C20.565 21.796 24 17.297 24 12c0-6.63-5.37-12-12-12z"/></svg>
+                </a>
+              </div>
+            </div>
+          
+          
+            <!-- Card 5 -->
+            <div class="team-card">
+              <img src="../Image/lq.png" alt="Vikas Joshi" style="width: 90px; height: 90px; border-radius: 50%; object-fit: cover; box-shadow: 0 2px 8px #ccc;">
+              <h3 style="margin: 16px 0 4px 0; font-size: 1.2rem; color: #222;">Vikas Joshi</h3>
+              <p style="color: #888; font-size: 1rem; margin-bottom: 16px;">Project Manager</p>
+              <div style="margin-top: auto; display: flex; gap: 16px;">
+                <!-- Twitter -->
+                <a href="#" title="Twitter" class="ssicon">
+                  <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M24 4.557a9.83 9.83 0 0 1-2.828.775 4.932 4.932 0 0 0 2.165-2.724c-.951.564-2.005.974-3.127 1.195A4.916 4.916 0 0 0 16.616 3c-2.717 0-4.92 2.206-4.92 4.924 0 .386.045.763.127 1.124C7.728 8.807 4.1 6.884 1.671 3.965c-.423.722-.666 1.561-.666 2.475 0 1.708.87 3.216 2.188 4.099a4.904 4.904 0 0 1-2.229-.616c-.054 2.281 1.581 4.415 3.949 4.89a4.936 4.936 0 0 1-2.224.084c.627 1.956 2.444 3.377 4.6 3.417A9.867 9.867 0 0 1 0 21.543a13.94 13.94 0 0 0 7.548 2.209c9.057 0 14.009-7.496 14.009-13.986 0-.21 0-.423-.016-.634A9.936 9.936 0 0 0 24 4.557z"/></svg>
+                </a>
+                <!-- LinkedIn -->
+                <a href="#" title="LinkedIn" class="ssicon">
+                  <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.761 0 5-2.239 5-5v-14c0-2.761-2.239-5-5-5zm-11 19h-3v-10h3v10zm-1.5-11.268c-.966 0-1.75-.784-1.75-1.75s.784-1.75 1.75-1.75 1.75.784 1.75 1.75-.784 1.75-1.75 1.75zm15.5 11.268h-3v-5.604c0-1.337-.025-3.063-1.868-3.063-1.868 0-2.154 1.459-2.154 2.967v5.7h-3v-10h2.881v1.367h.041c.401-.761 1.379-1.563 2.841-1.563 3.039 0 3.6 2.001 3.6 4.601v5.595z"/></svg>
+                </a>
+                <!-- GitHub -->
+                <a href="#" title="GitHub" class="ssicon">
+                  <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577v-2.234c-3.338.726-4.033-1.415-4.033-1.415-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.085 1.84 1.237 1.84 1.237 1.07 1.834 2.809 1.304 3.495.997.108-.775.418-1.305.762-1.605-2.665-.304-5.466-1.332-5.466-5.931 0-1.31.469-2.381 1.236-3.221-.124-.303-.535-1.523.117-3.176 0 0 1.008-.322 3.301 1.23a11.52 11.52 0 0 1 3.003-.404c1.018.005 2.045.138 3.003.404 2.291-1.553 3.297-1.23 3.297-1.23.653 1.653.242 2.873.119 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.803 5.625-5.475 5.921.43.372.823 1.102.823 2.222v3.293c0 .322.218.694.825.576C20.565 21.796 24 17.297 24 12c0-6.63-5.37-12-12-12z"/></svg>
+                </a>
+              </div>
+            </div>
+          
+          
+            <!-- Card 6 -->
+            <div class="team-card">
+              <img src="../Image/lw.jpg" alt="Meera Singh" style="width: 90px; height: 90px; border-radius: 50%; object-fit: cover; box-shadow: 0 2px 8px #ccc;">
+              <h3 style="margin: 16px 0 4px 0; font-size: 1.2rem; color: #222;">Meera Singh</h3>
+              <p style="color: #888; font-size: 1rem; margin-bottom: 16px;">Sales Head</p>
+              <div style="margin-top: auto; display: flex; gap: 16px;">
+                <!-- Twitter -->
+                <a href="#" title="Twitter" class="ssicon">
+                  <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M24 4.557a9.83 9.83 0 0 1-2.828.775 4.932 4.932 0 0 0 2.165-2.724c-.951.564-2.005.974-3.127 1.195A4.916 4.916 0 0 0 16.616 3c-2.717 0-4.92 2.206-4.92 4.924 0 .386.045.763.127 1.124C7.728 8.807 4.1 6.884 1.671 3.965c-.423.722-.666 1.561-.666 2.475 0 1.708.87 3.216 2.188 4.099a4.904 4.904 0 0 1-2.229-.616c-.054 2.281 1.581 4.415 3.949 4.89a4.936 4.936 0 0 1-2.224.084c.627 1.956 2.444 3.377 4.6 3.417A9.867 9.867 0 0 1 0 21.543a13.94 13.94 0 0 0 7.548 2.209c9.057 0 14.009-7.496 14.009-13.986 0-.21 0-.423-.016-.634A9.936 9.936 0 0 0 24 4.557z"/></svg>
+                </a>
+                <!-- LinkedIn -->
+                <a href="#" title="LinkedIn" class="ssicon">
+                  <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.761 0 5-2.239 5-5v-14c0-2.761-2.239-5-5-5zm-11 19h-3v-10h3v10zm-1.5-11.268c-.966 0-1.75-.784-1.75-1.75s.784-1.75 1.75-1.75 1.75.784 1.75 1.75-.784 1.75-1.75 1.75zm15.5 11.268h-3v-5.604c0-1.337-.025-3.063-1.868-3.063-1.868 0-2.154 1.459-2.154 2.967v5.7h-3v-10h2.881v1.367h.041c.401-.761 1.379-1.563 2.841-1.563 3.039 0 3.6 2.001 3.6 4.601v5.595z"/></svg>
+                </a>
+                <!-- GitHub -->
+                <a href="#" title="GitHub" class="ssicon">
+                  <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577v-2.234c-3.338.726-4.033-1.415-4.033-1.415-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.085 1.84 1.237 1.84 1.237 1.07 1.834 2.809 1.304 3.495.997.108-.775.418-1.305.762-1.605-2.665-.304-5.466-1.332-5.466-5.931 0-1.31.469-2.381 1.236-3.221-.124-.303-.535-1.523.117-3.176 0 0 1.008-.322 3.301 1.23a11.52 11.52 0 0 1 3.003-.404c1.018.005 2.045.138 3.003.404 2.291-1.553 3.297-1.23 3.297-1.23.653 1.653.242 2.873.119 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.803 5.625-5.475 5.921.43.372.823 1.102.823 2.222v3.293c0 .322.218.694.825.576C20.565 21.796 24 17.297 24 12c0-6.63-5.37-12-12-12z"/></svg>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sale Overview Section -->
+      <div class="container2" style="margin-top: 40px;">
+        <h1 class="he1 fade-in" style="margin-top: 60px;">Sales Overview</h1>
+        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-4" style="margin-top: 40px; justify-content: center;">
+       
+       
+          <!-- Card 1: Total Properties Sold -->
+          <div class="col d-flex align-items-stretch">
+            <div class="sales-overview-card w-100 text-center">
+              <div style="font-size: 2.5rem; color: #e53935; margin-bottom: 10px;"><i class="bi bi-house-door-fill"></i></div>
+              <h3 class="slh3">Total Properties Sold</h3>
+              <p class="slp1" style="font-size: 2.2rem; color: #e53935; font-weight: bold; margin-bottom: 8px;">1,250+</p>
+              <p class="slp2">Across all projects since 1999</p>
+            </div>
+          </div>
+       
+       
+          <!-- Card 2: Current Projects Available -->
+          <div class="col d-flex align-items-stretch">
+            <div class="sales-overview-card w-100 text-center">
+              <div style="font-size: 2.5rem; color: #3f51b5; margin-bottom: 10px;"><i class="bi bi-building"></i></div>
+              <h3 class="slh3">Current Projects Available</h3>
+              <p class="slp1" style="font-size: 2.2rem; color: #3f51b5; font-weight: bold; margin-bottom: 8px;">12</p>
+              <p class="slp2">Radhe Bungalow, Radhe Apartment, Radhe Sanidhya</p>
+            </div>
+          </div>
+       
+       
+          <!-- Card 3: Customer Satisfaction -->
+          <div class="col d-flex align-items-stretch">
+            <div class="sales-overview-card w-100 text-center">
+              <div style="font-size: 2.5rem; color: #43a047; margin-bottom: 10px;"><i class="bi bi-emoji-smile"></i></div>
+              <h3 class="slh3">Customer Satisfaction</h3>
+              <p class="slp1" style="font-size: 2.2rem; color: #43a047; font-weight: bold; margin-bottom: 8px;">98%</p>
+              <p class="slp2">Based on post-sale surveys</p>
+            </div>
+          </div>
+       
+       
+          <!-- Card 4: Google Reviews -->
+          <div class="col d-flex align-items-stretch">
+            <div class="sales-overview-card w-100 text-center">
+              <div style="font-size: 2.5rem; color: #4285F4; margin-bottom: 10px;"><i class="bi bi-google"></i></div>
+              <h3 class="slh3">Google Reviews</h3>
+              <p class="slp1" style="font-size: 2.2rem; color: #df8b1d; font-weight: bold; margin-bottom: 8px;">4.7 <span style="font-size:1.2rem; color:#888;">/ 5</span></p>
+              <p class="slp2">Based on <span style="font-weight:bold; color:#222;">320+</span> reviews</p>
+            </div>
+          </div>
+        </div>
+        <div style="margin-top: 36px; text-align: center;">
+          <p style="font-size: 17px; color: #222; max-width: 700px; margin: 0 auto 138px auto;">Our sales team is dedicated to helping you find your dream home. With a proven track record and a focus on customer satisfaction, Radhe Builders continues to set new benchmarks in the real estate industry.</p>
+        </div>
+      </div>
+
+      <footer class="footer-section" >
+  <div class="container footer-flex" style="height: 328px;">
+    <!-- Logo, Name, Tagline -->
+    <div class="footer-col" style="flex:1; min-width:220px; margin-top:70px; display: flex; align-items: center; justify-content: center; padding-right: 100px; padding-left: 150px;">
+        <div>
+      <img src="../Image/logo.png" alt="Patel Perfume Logo" style="height:60px; margin-bottom:12px;">
+            </div>
+            <div>
+      <h3 style="color:#ffef96; font-family:'Times New Roman',serif; font-weight:bold;">Radhe Builders</h3>
+      <p style="font-style:italic; color:#ccc; margin-top:8px;">We Build What You Imagine<br>Since 1983</p></div>
+    </div>
+    <!-- Quick Links -->
+    <div class="footer-col" style="flex:1; min-width:180px; margin-top:60px;">
+      <h4 style="color:#ffef96; font-size:1.3rem; margin-bottom:16px;">Quick Links</h4>
+      <ul style="list-style:none; padding:0;">
+        <li style="margin-bottom:8px;"><a href="home.html" class="ft-a">Home</a></li>
+        <li style="margin-bottom:8px;"><a href="about.html" class="ft-a">About Us</a></li>
+        <li style="margin-bottom:8px;"><a href="service.html" class="ft-a">Services</a></li>
+        <li style="margin-bottom:8px;"><a href="#" class="ft-a">Trust & Certifications</a></li>
+        <li style="margin-bottom:8px;"><a href="contact.html" class="ft-a">Contact</a></li>
+      </ul>
+    </div>
+    <!-- Contact Us -->
+    <div class="footer-col" style="flex:1; min-width:220px; margin-top:60px;">
+      <h4 style="color:#ffef96; font-size:1.3rem; margin-bottom:16px;">Contact Us</h4>
+      <ul style="list-style:none; padding:0; color:#fff;">
+        <li style="margin-bottom:8px;">Surat, Gujarat 388001</li>
+        <li style="margin-bottom:8px;">+91 12345 67890</li>
+        <li style="margin-bottom:8px;">radhebuilders12@gmail.com</li>
+        <li style="margin-bottom:8px;">www.radhebuilders.com</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-copyright" style="padding-bottom: 15px;">&copy; 2025 Radhe Builders. All rights reserved.</div>
+</footer>
+
+
+</footer>
+</body>
+
+
+
+
+<script>
+  window.addEventListener('DOMContentLoaded', function() {
+    const fadeEls = document.querySelectorAll('.fade-in');
+    fadeEls.forEach((el, i) => {
+      setTimeout(() => {
+        el.classList.add('show');
+      }, 200 + i * 120); // staggered effect
+    });
+  });
+</script>
+</html>

@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Radhe Builders</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous">
+    <style>
+      *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+      body { font-family: 'Segoe UI', Arial, sans-serif; background: #fff; color: #222; }
+      a { text-decoration: none; color: inherit; }
+      img { max-width: 100%; display: block; }
+
+      .navbar-custom {
+        position: fixed; top: 0; left: 0; width: 100vw; background: rgba(0,0,0,0.85);
+        z-index: 100; box-shadow: 0 2px 8px rgba(0,0,0,0.08); padding: 0.5rem 0; margin-top: 20px;
+      }
+      .navbar-content {
+        display: flex; align-items: center; justify-content: space-between;
+        max-width: 1200px; margin: 0 auto; padding: 0 2rem;
+      }
+      .logo { display: flex; align-items: center; gap: 0.75rem; }
+      .logo-text {
+        color: #fff; font-size: 1.5rem; font-weight: bold; letter-spacing: 1px;
+        text-shadow: 0 1px 4px rgba(0,0,0,0.3);
+      }
+      .nav-links { display: flex; gap: 1.5rem; margin-left: 2rem; }
+      .nav-link {
+        color: #fff; font-size: 1.1rem; font-weight: 500; text-decoration: none;
+        padding: 6px 18px; border-radius: 16px; transition: background 0.3s, color 0.3s, box-shadow 0.3s;
+      }
+      .nav-link:hover, .nav-link.active {
+        background: #ffef96; color: #222; box-shadow: 0 2px 8px rgba(255,239,150,0.18);
+      }
+      .emergency-btn {
+        background: #e53935; color: #fff; border: none; border-radius: 24px;
+        padding: 0.6rem 1.5rem; font-size: 1.1rem; font-weight: bold; cursor: pointer;
+        box-shadow: 0 2px 8px rgba(229,57,53,0.15); transition: background 0.2s, box-shadow 0.2s; margin-left: 2rem;
+      }
+      .emergency-btn:hover { background: #b71c1c; box-shadow: 0 4px 16px rgba(229,57,53,0.25); }
+
+      .hh1 { text-align: center; margin-top: 60px; font-size: 2.5rem; color: #333; font-weight: bold; letter-spacing: 1px; padding-top: 10px; }
+      .hh2 { text-align: center; font-size: 1.5rem; color: #555; margin-top: 20px; font-weight: 500; padding-bottom: 10px; }
+
+      @media (max-width: 700px) {
+        .navbar-content { flex-direction: column; gap: 10px; padding: 0 0.5rem; }
+        .nav-links { margin-left: 0; gap: 0.7rem; }
+        .emergency-btn { margin-left: 0; margin-top: 8px; }
+      }
+      
+      .client-slider-container {
+        position: relative;
+        width: 100vw;
+        min-height: 90px;
+        background: #f8f8f8;
+      }
+      .client-slider-track {
+        display: flex;
+        width: calc(220px * 12);
+        animation: client-slide-left 22s linear infinite;
+        align-items: center;
+      }
+      .client-slide {
+        flex: 0 0 220px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 80px;
+        padding: 0 10px;
+      }
+      .client-slide img {
+        max-height: 60px;
+        max-width: 180px;
+        object-fit: contain;
+        filter: grayscale(0.2) brightness(0.95);
+        transition: filter 0.2s;
+      }
+      .client-slide img:hover {
+        filter: none;
+      }
+      @keyframes client-slide-left {
+        0% { transform: translateX(0); }
+        100% { transform: translateX(-50%); }
+      }
+      @media (max-width: 700px) {
+        .client-slider-track { width: calc(140px * 12); }
+        .client-slide { flex: 0 0 140px; height: 50px; padding: 0 8px; }
+        .client-slide img { max-height: 36px; max-width: 90px; }
+      }
+      .container2{
+        width: 80%;
+        padding-left: 10%;
+        display: flex;
+       
+      }
+     
+        .what-we-provide-container {
+       
+        margin: 60px auto 80px auto;
+        padding: 32px 10px 10px 10px;
+      }
+      .wwp-row {
+        display: flex;
+        justify-content: center;
+        margin-bottom: 24px;
+      }
+      .wwp-row {
+        display: flex;
+        flex-direction: row;
+        align-items: stretch;
+        justify-content: center;
+        gap: 36px;
+        margin-bottom: 24px;
+      }
+      .wwp-card {
+        flex: 1 1 0;
+        max-width: 50%;
+        min-width: 320px;
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        min-height: 320px;
+       
+        font-family: 'Bree Serif', 'Segoe UI', 'Arial', 'Trebuchet MS', 'Comic Sans MS', cursive, serif;
+        font-size: 1.18rem;
+        color: #222;
+        letter-spacing: 0.5px;
+        padding: 32px 24px;
+        transition: box-shadow 0.2s, transform 0.2s;
+      }
+     
+    
+      #contact-info{
+        border-right: 2px solid #ffe082;
+        text-align: left;
+      }
+      #contact-form {
+      
+        text-align: left;
+      }
+      @media (max-width: 900px) {
+        .wwp-row { flex-direction: column; align-items: stretch; gap: 0; }
+        .wwp-card { max-width: 100%; min-width: 0; margin: 0 0 18px 0; padding: 18px 10px; }
+        #contact-form { padding-left: 0; }
+        #contact-info { border-right: none; border-bottom: 2px solid #ffe082; }
+      }
+      
+      
+      #contact-info{
+        border-right: 2px solid #ffe082;
+        text-align: left;
+      }
+      #contact-form {
+        padding-left: 32px;
+        padding-top: 2px;
+        text-align: left;
+      }
+      @media (max-width: 900px) {
+        .wwp-row { flex-direction: column; align-items: stretch; }
+        .wwp-card { width: 100%; min-height: 220px; margin: 0 0 18px 0; padding: 18px 10px; }
+        #contact-form { padding-left: 0; }
+        #contact-info { border-right: none; border-bottom: 2px solid #ffe082; }
+      }
+          .wwp-heading {
+            font-family: 'Bree Serif', 'Segoe UI', serif;
+            font-size: 1.25rem;
+            color: #3a3b3b;
+            font-weight: bold;
+            letter-spacing: 0.5px;
+            margin-top: 12px;
+            margin-bottom: 4px;
+            text-shadow: 0 2px 8px #ffe08244;
+            font-style: oblique;
+          }
+          .wwp-info {
+            font-size: 1.08rem;
+            color: #333;
+            margin-bottom: 10px;
+            font-family: 'Segoe UI', 'Arial', sans-serif;
+            font-weight: 500;
+          }
+          #contact-form input, #contact-form select {
+            box-shadow: 0 2px 8px #ffe08233;
+            border: 1.5px solid #000;
+            border-radius: 8px;
+            font-size: 1.08rem;
+          }
+          #contact-form input:focus, #contact-form select:focus {
+            border-color: #444;
+            box-shadow: 0 4px 16px #ffe08255;
+            outline: none;
+          }
+          .footer-section{
+            background:#000;
+             color:#fff; 
+             padding: 40px 0 0 0;
+             margin-top: 60px;
+        }
+       
+        .footer-flex {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-evenly;
+    align-items: flex-start;
+    max-width: 1200px;
+    margin-left: 16%;
+  }
+  .footer-col {
+    flex: 1;
+    min-width: 180px;
+    margin-bottom: 30px;
+  }
+  .footer-logo-col {
+    min-width: 220px;
+    margin-bottom: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-right: 100px;
+  }
+  .footer-logo-img {
+    height: 60px;
+    margin-bottom: 12px;
+  }
+  .footer-title {
+    color: #ffef96;
+    font-family: 'Times New Roman',serif;
+    font-weight: bold;
+  }
+  .footer-tagline {
+    font-style: italic;
+    color: #ccc;
+    margin-top: 8px;
+  }
+  .footer-links-title, .footer-contact-title {
+    color: #ffef96;
+    font-size: 1.3rem;
+    margin-bottom: 16px;
+  }
+  .footer-links-list, .footer-contact-list {
+    list-style: none;
+    padding: 0;
+    color: #fff;
+  }
+  .footer-links-list li, .footer-contact-list li {
+    margin-bottom: 8px;
+  }
+  .footer-link {
+    color: #fff;
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  
+  .footer-copyright {
+    text-align: center;
+    color: #aaa;
+    font-size: 0.98rem;
+    border-top: 1px solid #222;
+    margin-top: 24px;
+    padding: 0 0 8px 0;
+  }
+  .developer-details {
+    background: #181818;
+    color: #fff;
+    padding: 32px 0 24px 0;
+    text-align: center;
+  }
+  .developer-details-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+  .developer-by {
+    font-size: 1.15rem;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+  }
+  .developer-name {
+    font-size: 1.35rem;
+    font-weight: bold;
+    color: #ffef96;
+  }
+  .developer-socials {
+    display: flex;
+    gap: 18px;
+    margin: 8px 0;
+  }
+  .developer-social-icon {
+    color: #000;
+    background: #fff;
+    border-radius: 50%;
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 8px #bfc9d1;
+    transition: background 0.2s, transform 0.2s;
+    font-size: 1.1rem;
+  }
+  .developer-social-icon:hover {
+    background: #ffef96;
+    color: #222;
+    transform: scale(1.08);
+  }
+  .developer-role {
+    font-size: 1.08rem;
+    color: #ffef96;
+    font-weight: 500;
+    padding-bottom: 40px;
+  }  
+   .what-we-provide-container{
+   background: #fff;
+   box-shadow: 0 8px 28px 0 rgba(44,62,80,0.10), 0 2px 8px #c0c0c0; 
+   border-radius: 24px; 
+   
+   }
+    </style>
+</head>
+<body>
+    <!-- Navbar from service.html -->
+    <nav class="navbar-custom">
+      <div class="navbar-content">
+        <div class="logo">
+          <img src="../Image/logo.png" alt="Logo" height="48" style="vertical-align:middle;">
+          <span class="logo-text">Radhe Builders</span>
+        </div>
+         <div class="nav-links">
+          <a href="home.html" class="nav-link">Home</a>
+          <a href="about.html" class="nav-link">About Us</a>
+          <a href="service.html" class="nav-link">Services</a>
+          <a href="contact.html" class="nav-link">Contact</a>
+        </div>
+        <button class="emergency-btn" onclick="alert('Emergency!')">Emergency</button>
+      </div>
+    </nav>
+    <div style="height: 80px;"></div>
+
+
+    <!-- Page content goes here -->
+    <div class="container1" style="background-color: #dbc99133;">
+      <h1 class="hh1">Contact Us</h1>
+      <h2 class="hh2">We Love To hear from you!!</h2>
+      <!-- Add your contact form or info here -->
+    </div>
+
+    <!-- Client Company Slider -->
+    <div class="client-slider-container" style="margin: 40px auto 30px auto; max-width: 100vw; overflow: hidden; background: #f8f8f8; border-radius: 12px; box-shadow: 0 2px 8px #e0e0e0; padding: 18px 0;">
+      <div class="client-slider-track">
+        <div class="client-slide"><img src="../slider/s_logo1.png" alt="Client 1" /></div>
+        <div class="client-slide"><img src="../slider/s_logo2.png" alt="Client 2" /></div>
+        <div class="client-slide"><img src="../slider/s_logo3.png" alt="Client 3" /></div>
+        <div class="client-slide"><img src="../slider/s_logo4.png" alt="Client 4" /></div>
+        <div class="client-slide"><img src="../slider/s_logo5.png" alt="Client 5" /></div>
+        <div class="client-slide"><img src="../slider/s_logo6.png" alt="Client 6" /></div>
+        <div class="client-slide"><img src="../slider/s_logo7.png" alt="Client 6" /></div>
+        <div class="client-slide"><img src="../slider/s_logo8.png" alt="Client 6" /></div>
+        <!-- Repeat for seamless loop -->
+        <div class="client-slide"><img src="../slider/s_logo1.png" alt="Client 1" /></div>
+        <div class="client-slide"><img src="../slider/s_logo2.png" alt="Client 2" /></div>
+        <div class="client-slide"><img src="../slider/s_logo3.png" alt="Client 3" /></div>
+        <div class="client-slide"><img src="../slider/s_logo4.png" alt="Client 4" /></div>
+        <div class="client-slide"><img src="../slider/s_logo5.png" alt="Client 5" /></div>
+        <div class="client-slide"><img src="../slider/s_logo6.png" alt="Client 6" /></div>
+        <div class="client-slide"><img src="../slider/s_logo7.png" alt="Client 6" /></div>
+        <div class="client-slide"><img src="../slider/s_logo8.png" alt="Client 6" /></div>
+      </div>
+    </div>
+
+  
+
+      <div class="container what-we-provide-container">
+      <div class="row wwp-row">
+        <!-- Part 1 -->
+        <div class="col-md-6 wwp-card" id="contact-info">
+          <!-- Contact details -->
+          <div class="wwp-heading">Contact Us:</div>
+          <div class="wwp-info">+91 12345 67890</div>
+          <div class="wwp-heading">Email:</div>
+          <div class="wwp-info">radhebuilders12@gmail.com</div>
+          <div class="wwp-heading">Address:</div>
+          <div class="wwp-info">Radhe Builders, Poojan Plaza,<br>Mansarovar Society,Surat, <br>Gujarat 395010</div>
+        </div>
+        <!-- Part 2 (moved to first row) -->
+        <div class="col-md-6 wwp-card" id="contact-form">
+          <form name="frm">
+            <div class="wwp-heading">Name:</div>
+            <input type="text" name="txt1" id="name" class="form-control mb-3" style="max-width:350px;">
+            <div class="wwp-heading">Email:</div>
+            <input type="email" name="txt2" id="email" class="form-control mb-3" style="max-width:350px;">
+            <div class="wwp-heading">Location:</div>
+            <select name="slt" id="location" class="form-select mb-3" style="max-width:350px;">
+              <option value="op1">Surat</option>
+              <option value="op2">Anand</option>
+              <option value="op3">Bhavnagar</option>
+              <option value="op4">Ahmedabad</option>
+            </select>
+            <button type="submit" class="btn btn-dark btn-lg submit-effect" style="max-width: 350px;">Submit</button>
+          </form>
+
+          <script>
+            document.querySelector('form[name="frm"]').addEventListener('submit', function(e) {
+              e.preventDefault();
+              var name = document.getElementById('name').value.trim();
+              var email = document.getElementById('email').value.trim();
+              var location = document.getElementById('location').value;
+              var emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+              if (name === '') {
+                alert('Please enter your name.');
+                document.getElementById('name').focus();
+                return false;
+              }
+              if (email === '' || !emailPattern.test(email)) {
+                alert('Please enter a valid email address.');
+                document.getElementById('email').focus();
+                return false;
+              }
+              if (!location) {
+                alert('Please select your location.');
+                document.getElementById('location').focus();
+                return false;
+              }
+              alert('Thank you for contacting us, ' + name + '!');
+              this.reset();
+              return true;
+            });
+          </script>
+          </div>
+        </div>
+        </div>
+        <!-- Google Map for Pujan Plaza -->
+         <h1 class="hh1" style="margin-top: 40px;">Our Location</h1>
+        <div class="map-effect-container" style="width:100%; display:flex; justify-content:center; margin-top:60px;">
+          
+          <div class="map-effect" style="overflow:hidden; border-radius:22px; width:100%; max-width:1320px; height: 410px; box-shadow: 0 8px 32px 0 rgba(44,62,80,0.18), 0 2px 12px #eee; position:relative; background: linear-gradient(135deg, #e3f0ff 0%, #f9f9f9 100%);">
+            <div style="position:absolute; top:18px; left:18px; z-index:2; background:rgba(255,255,255,0.92); border-radius:12px; box-shadow:0 2px 8px #bfc9d1; padding:8px 18px; display:flex; align-items:center; gap:10px; font-size:1.1rem; font-weight:500; color:#222;">
+              <img src="../Image/logo.png" alt="Google Maps" style="height:28px; width:28px; border-radius:6px; box-shadow:0 1px 4px #ccc; margin-right:8px;"> Pujan Plaza, Surat
+            </div>
+            <iframe src="https://www.google.com/maps?q=Pujan+Plaza,+Surat,+Gujarat&output=embed" width="100%" height="410px" style="border:0; border-radius:22px; min-width:280px; filter: grayscale(0.15) contrast(1.08) brightness(1.05);" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            <div style="position:absolute; bottom:18px; right:18px; z-index:2; background:rgba(255,255,255,0.92); border-radius:10px; box-shadow:0 2px 8px #bfc9d1; padding:6px 14px; font-size:0.98rem; color:#4285F4; font-weight:500; letter-spacing:0.5px;">
+              <svg width="18" height="18" fill="#4285F4" style="vertical-align:middle; margin-right:4px;" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+              View on Google Maps
+            </div>
+          </div>
+        </div>
+       
+    
+
+<footer class="footer-section" >
+  <div class="container footer-flex" style="height: 355px;">
+    <!-- Logo, Name, Tagline -->
+    <div class="footer-col footer-logo-col" style="padding-top: 105px;">
+        <div>
+      <img src="../Image/logo.png" alt="Patel Perfume Logo" class="footer-logo-img" >
+            </div>
+            <div>
+      <h3 class="footer-title">Radhe Builders</h3>
+      <p class="footer-tagline">We Build What You Imagine<br>Since 1983</p></div>
+    </div>
+    <!-- Quick Links -->
+    <div class="footer-col footer-links-col"  style="padding-top: 105px;">
+      <h4 class="footer-links-title">Quick Links</h4>
+      <ul class="footer-links-list">
+        <li><a href="home.html" class="footer-link">Home</a></li>
+        <li><a href="about.html" class="footer-link">About Us</a></li>
+        <li><a href="service.html" class="footer-link">Services</a></li>
+        <li><a href="#" class="footer-link">trust & Certifications</a></li>
+        <li><a href="contact.html" class="footer-link">Contact</a></li>
+      </ul>
+    </div>
+    <!-- Contact Us -->
+    <div class="footer-col footer-contact-col"  style="padding-top: 105px;">
+      <h4 class="footer-contact-title">Contact Us</h4>
+      <ul class="footer-contact-list">
+        <li>Surat, Gujarat 388001</li>
+        <li>+91 12345 67890</li>
+        <li>radhebuilders12@gmail.com</li>
+        <li>www.radhebuilders.com</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-copyright" style="padding-bottom: 15px;">&copy; 2025 Radhe Builders. All rights reserved.</div>
+  
+
+  
+
+</footer>
+
+</body>
+</html>

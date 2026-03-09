@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous">
+    <style>
+        .navbar-custom {
+          position: fixed;
+          top: 0;
+          left: 0;
+          width: 100vw;
+          background: rgba(0,0,0,0.85);
+          z-index: 100;
+          box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+          padding: 0.5rem 0;
+          margin-top: 20px;
+        }
+
+        .navbar-content {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          max-width: 1200px;
+          margin: 0 auto;
+          padding: 0 2rem;
+        }
+
+        .logo {
+          display: flex;
+          align-items: center;
+          gap: 0.75rem;
+        }
+
+        .logo-text {
+          color: #fff;
+          font-size: 1.5rem;
+          font-weight: bold;
+          letter-spacing: 1px;
+          text-shadow: 0 1px 4px rgba(0,0,0,0.3);
+        }
+        .nav-links {
+          display: flex;
+          gap: 1.5rem;
+          margin-left: 2rem;
+        }
+        .nav-link {
+          color: #fff;
+          font-size: 1.1rem;
+          font-weight: 500;
+          text-decoration: none;
+          padding: 6px 18px;
+          border-radius: 16px;
+          transition: background 0.3s, color 0.3s, box-shadow 0.3s;
+        }
+        .nav-link:hover, .nav-link.active {
+          background: #ffef96;
+          color: #222;
+          box-shadow: 0 2px 8px rgba(255,239,150,0.18);
+          text-decoration: none;
+        }
+        .emergency-btn {
+          background: #e53935;
+          color: #fff;
+          border: none;
+          border-radius: 24px;
+          padding: 0.6rem 1.5rem;
+          font-size: 1.1rem;
+          font-weight: bold;
+          cursor: pointer;
+          box-shadow: 0 2px 8px rgba(229,57,53,0.15);
+          transition: background 0.2s, box-shadow 0.2s;
+          margin-left: 2rem;
+        }
+        .emergency-btn:hover {
+          background: #b71c1c;
+          box-shadow: 0 4px 16px rgba(229,57,53,0.25);
+        }
+        @media (max-width: 700px) {
+          .navbar-content { flex-direction: column; gap: 10px; padding: 0 0.5rem; }
+          .nav-links { margin-left: 0; gap: 0.7rem; }
+          .emergency-btn { margin-left: 0; margin-top: 8px; }
+        }
+        #slider {
+            transition: box-shadow 0.3s;
+        }
+        #slider-img {
+            width: 300px;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 8px;
+            transition: transform 0.5s cubic-bezier(.4,2,.6,1), box-shadow 0.3s;
+            box-shadow: 0 4px 24px rgba(233,30,99,0.12), 0 1.5px 6px rgba(0,0,0,0.08);
+            background: #f3f3f3;
+            display: block;
+        }
+        #slider-img.effect {
+            transform: scale(1.08) rotate(-1deg);
+            box-shadow: 0 8px 32px rgba(233,30,99,0.18), 0 3px 12px rgba(0,0,0,0.12);
+        }
+        #slider button {
+            transition: background 0.2s, color 0.2s, box-shadow 0.2s;
+        }
+        #slider button:hover {
+            background: #ffef96;
+            color: #000;
+            box-shadow: 0 2px 8px rgba(233,30,99,0.18);
+        }
+        #slider-dots {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 18px;
+        }
+        .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #e0e0e0;
+            border: none;
+            outline: none;
+            transition: background 0.3s, transform 0.3s;
+            cursor: pointer;
+        }
+        .dot.active {
+            background: #000;
+            transform: scale(1.2);
+        }
+        .spacer-80 { height: 80px; }
+.product-container {
+    display: flex;
+    max-width: 900px;
+    margin: 110px auto;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+.slider-bg {
+    flex: 1;
+    min-width: 320px;
+    background: #fafafa;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 32px;
+}
+.slider-main {
+    width: 100%;
+    max-width: 300px;
+    position: relative;
+}
+.slider-img-main {
+    width: 100%;
+    border-radius: 8px;
+}
+.slider-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: #fff;
+    border: none;
+    border-radius: 50%;
+    width: 32px;
+    height: 32px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+    cursor: pointer;
+}
+.slider-btn-left { left: 0; }
+.slider-btn-right { right: 0; }
+.product-details {
+    flex: 1;
+    min-width: 320px;
+    background: #fff;
+    padding: 32px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+.product-title { margin-top: 0; }
+.product-desc { color: #666; }
+.product-price {
+    font-size: 1.5em;
+    color: #e91e63;
+    font-weight: bold;
+    margin: 16px 0 8px;
+}
+.product-offer {
+    color: #388e3c;
+    margin-bottom: 16px;
+}
+.product-review { margin-bottom: 18px; }
+.review-stars {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 1.1em;
+}
+.star-icons { color: #FFD600; font-size: 1.3em; }
+.review-score { color: #333; font-weight: 500; }
+.review-count { color: #888; font-size: 0.95em; }
+.review-text {
+    color: #666;
+    margin-top: 6px;
+    font-size: 0.98em;
+    font-style: italic;
+}
+.product-actions { display: flex; gap: 16px; }
+.add-cart-btn {
+    flex: 1;
+    padding: 12px;
+    background: #ff9800;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    font-size: 1em;
+    cursor: pointer;
+}
+.book-now-btn {
+    flex: 1;
+    padding: 12px;
+    background: #4caf50;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    font-size: 1em;
+    cursor: pointer;
+}
+@media (max-width: 700px) {
+    .product-container { flex-direction: column; margin: 80px 8px; }
+    .slider-bg, .product-details { padding: 18px; }
+}
+.back-arrow {
+        position: absolute;
+        left: 18px;
+        top: 18px;
+        z-index: 10;
+        text-decoration: none;
+        background: #fff;
+        border-radius: 50%;
+        width: 36px;
+        height: 36px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 1px 4px rgba(0,0,0,0.12);
+        font-size: 1.5em;
+        color: #222;
+        transition: background 0.2s;
+    }
+    .back-arrow:hover {
+        background: #ffef96;
+        color: #e91e63;
+        box-shadow: 0 2px 8px rgba(233,30,99,0.18);
+    }
+    </style>
+</head>
+<body>
+    <!-- Navbar from home.html -->
+    <nav class="navbar-custom">
+      <div class="navbar-content">
+        <div class="logo">
+          <img src="../image/logo.png" alt="Logo" height="48" style="vertical-align:middle;">
+          <span class="logo-text">Radhe Builders</span>
+        </div>
+        <div class="nav-links">
+          <a href="home.html" class="nav-link">Home</a>
+          <a href="about.html" class="nav-link">About Us</a>
+          <a href="service.html" class="nav-link">Services</a>
+          <a href="contact.html" class="nav-link">Contact</a>
+        </div>
+        <button class="emergency-btn" onclick="alert('Emergency!')">Emergency</button>
+      </div>
+    </nav>
+    <div class="spacer-80"></div>
+<div class="product-container">
+    <div class="slider-bg" style="position:relative;">
+    <!-- Part 1: Product Image Slider -->
+    <a href="home.html#product" class="back-arrow" title="Back to Home">&#8592;</a>
+    <div class="slider-bg">
+        <div id="slider" class="slider-main">
+            <img id="slider-img" src="../Image/home2.jpg" alt="Product Image" class="slider-img-main">
+            <button onclick="prevImg()" class="slider-btn slider-btn-left">&#8592;</button>
+            <button onclick="nextImg()" class="slider-btn slider-btn-right">&#8594;</button>
+            <div id="slider-dots"></div>
+        </div>
+    </div>
+    <!-- Part 2: Product Details -->
+    <div class="product-details">
+        <h2 class="product-title">Radhe Parisar</h2>
+        <p class="product-desc">A premium 2 BHK Apartment project by Radhe Builders, Surat</p>
+        <div class="product-price">Rs. 1.12Cr/-</div>
+        <div class="product-offer">Special Offer: <b>10% off</b> for first-time customers!</div>
+        <!-- Product Review -->
+        <div class="product-review">
+            <div class="review-stars">
+                <span class="star-icons">&#9733;&#9733;&#9733;&#9733;&#189;</span>
+                <span class="review-score">4.1</span>
+                <span class="review-count">(96 reviews)</span>
+            </div>
+            <div class="review-text">“The apartment is spacious, modern, and the amenities are top-notch. Highly recommended!”</div>
+        </div>
+        <div class="product-actions">
+            <button class="add-cart-btn">Add to Cart</button>
+            <button class="book-now-btn">Book Now</button>
+        </div>
+    </div>
+</div>
+    
+       
+    <script>
+      // Clean slider logic
+      const images = [
+        '../Image/home2.jpg',
+        '../Image/br2.jpeg',
+        '../Image/kcn2.jpg'
+      ];
+      let current = 0;
+      const sliderImg = document.getElementById('slider-img');
+      const dotsContainer = document.getElementById('slider-dots');
+
+      function showImg(idx, withEffect = true) {
+        sliderImg.classList.remove('effect');
+        sliderImg.src = images[idx];
+        if (withEffect) {
+          setTimeout(() => sliderImg.classList.add('effect'), 10);
+          setTimeout(() => sliderImg.classList.remove('effect'), 510);
+        }
+        updateDots();
+      }
+
+      function prevImg() {
+        current = (current - 1 + images.length) % images.length;
+        showImg(current);
+      }
+      function nextImg() {
+        current = (current + 1) % images.length;
+        showImg(current);
+      }
+
+      function updateDots() {
+        dotsContainer.innerHTML = '';
+        images.forEach((img, idx) => {
+          const dot = document.createElement('button');
+          dot.className = 'dot' + (idx === current ? ' active' : '');
+          dot.onclick = () => { current = idx; showImg(current); };
+          dot.setAttribute('aria-label', `Show image ${idx + 1}`);
+          dotsContainer.appendChild(dot);
+        });
+      }
+
+      // Initialize
+      showImg(current, false);
+    </script>
+</body>
+</html>

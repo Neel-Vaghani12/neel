@@ -1,0 +1,1113 @@
+s<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Radhe Builders</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
+    <link href="https://fontawesome.com/v5/icons/link?f=classic&s=solid" crossorigin="anonymous"> 
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js" integrity="sha384-ndDqU0Gzau9qJ1lfW4pNLlhNTkCfHzAVBReH9diLvGRem5+R9g2FzA8ZGN954O5Q" crossorigin="anonymous"></script>
+    
+    
+    <style type="text/css">
+      *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+      body { font-family: 'Segoe UI', Arial, sans-serif; background: #111; color: #222; }
+      a { text-decoration: none; color: inherit; }
+      img { max-width: 100%; display: block; }
+
+      .navbar-custom {
+        position: fixed; top: 0; left: 0; width: 100vw; background: rgba(0,0,0,0.85);
+        z-index: 100; box-shadow: 0 2px 8px rgba(0,0,0,0.08); padding: 0.5rem 0; margin-top: 20px;
+      }
+      .navbar-content {
+        display: flex; align-items: center; justify-content: space-between;
+        max-width: 1200px; margin: 0 auto; padding: 0 2rem;
+      }
+      .logo { display: flex; align-items: center; gap: 0.75rem; }
+      .logo-text {
+        color: #fff; font-size: 1.5rem; font-weight: bold; letter-spacing: 1px;
+        text-shadow: 0 1px 4px rgba(0,0,0,0.3);
+      }
+      .nav-links { display: flex; gap: 1.5rem; margin-left: 2rem; }
+      .nav-link {
+        color: #fff; font-size: 1.1rem; font-weight: 500; text-decoration: none;
+        padding: 6px 18px; border-radius: 16px; transition: background 0.3s, color 0.3s, box-shadow 0.3s;
+      }
+      .nav-link:hover, .nav-link.active {
+        background: #ffef96; color: #222; box-shadow: 0 2px 8px rgba(255,239,150,0.18);
+      }
+      .emergency-btn {
+        background: #e53935; color: #fff; border: none; border-radius: 24px;
+        padding: 0.6rem 1.5rem; font-size: 1.1rem; font-weight: bold; cursor: pointer;
+        box-shadow: 0 2px 8px rgba(229,57,53,0.15); transition: background 0.2s, box-shadow 0.2s; margin-left: 2rem;
+      }
+      .emergency-btn:hover { background: #b71c1c; box-shadow: 0 4px 16px rgba(229,57,53,0.25); }
+
+      #backgroundSlider {
+        position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+        z-index: -2; overflow: hidden; filter: blur(2px) brightness(65%);
+      }
+       
+        #home{
+            width: 100%;
+            height: 700px;
+        }
+        
+        #backgroundSlider img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            object-fit: cover;
+            opacity: 0;
+            transition: opacity 2s;
+    
+        }
+        
+        #backgroundSlider img.active {
+            opacity: 1;
+          
+        }
+        
+        #backgroundOverlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(0,0,0,0.6);
+            z-index: -1;
+            pointer-events: none;
+        }
+    
+        #navbar {
+            position: fixed;
+            top: 30px;
+            left: 0;
+            width: 100vw;
+            background: rgba(0,0,0,0.60);
+            z-index: 10;
+            padding: 0.5rem 0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            backdrop-filter: blur(4px);
+        }
+       
+        .navbar-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+       
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+       
+        .design{
+            color: #fff;
+            font-size: 1.5rem;
+            font-weight: bold;
+            letter-spacing: 1px;
+            text-decoration: none;
+            text-shadow: 0 1px 4px rgba(0,0,0,0.3);
+            padding: 0 30px 0 30px;
+        }
+
+       
+        .design:hover{
+            color: #ffef96;
+            font-size: 1.5rem;
+            font-weight: bold;
+            letter-spacing: 1px;
+            text-decoration: none;
+            text-shadow: 0 1px 4px rgba(0,0,0,0.3);
+            padding: 0 30px 0 30px;
+            border-radius: 15px;
+            background-color: #97B067;
+            transition: 1s;
+        }
+       
+       
+        .heading{
+             color: #fff;
+             font-size: 35px;
+              font-weight: bold;
+             letter-spacing: 1px;
+             text-shadow: 0 1px 4px rgba(0,0,0,0.3);
+             text-align: center;
+             padding-top: 70px;
+             font-style: oblique;
+             font-family: 'Times New Roman', Times, serif;
+        }
+       
+        #f3{
+            display: flex; 
+            justify-content: center; 
+            align-items: flex-start; 
+            margin-top: 40px; 
+            gap: 40px; 
+            max-width: 1100px; 
+            margin-left: auto; 
+            margin-right: auto;
+            
+        }
+       
+       
+        #gallery{
+            width: 340px; 
+            min-width: 220px; 
+            height: 350px; 
+            background: rgba(255,255,255,0.08); 
+            border-radius: 18px; 
+            box-shadow: 0 2px 12px rgba(0,0,0,0.10); 
+            overflow: hidden; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            position: relative;
+        }
+       
+       
+        .gallery-img{
+            position: absolute; 
+            width: 100%; 
+            height: 100%; 
+            object-fit: cover; 
+            opacity: 1; 
+            transition: opacity 1s; 
+            border-radius: 18px;
+        }
+       
+        .emergency-btn {
+            background: #e53935;
+            color: #fff;
+            border: none;
+            border-radius: 24px;
+            padding: 0.6rem 1.5rem;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(229,57,53,0.15);
+            transition: background 0.2s, box-shadow 0.2s;
+        }
+       
+        p{
+            text-align: justify;
+        }
+       
+        #information{
+            flex: 1; 
+            min-width: 260px; 
+            background: rgba(255,255,255,0.10); 
+            border-radius: 18px; 
+            box-shadow: 0 2px 12px rgba(0,0,0,0.10); 
+            padding: 32px 28px; 
+            color: #fff; 
+            font-size: 1.18rem; 
+            font-family: 'Segoe UI', 'Arial', sans-serif; 
+            line-height: 1.5;
+            margin-top: 40px;
+            padding-top: 5px;
+        }
+       
+        ul{
+            padding-top: 10px;
+            padding-left: 20px;
+        }
+       
+        #marqueeContainer{
+            width: 100%; 
+            position: fixed; 
+            bottom: 0; 
+            left: 0; 
+            background: rgba(0,0,0,0.70);
+            padding: 0.5rem 0; 
+            z-index: 100; 
+            overflow: hidden;
+            height: 40px;
+        }
+       
+        #marqueeSlider{
+            white-space: nowrap; 
+            display: inline-block; 
+            color: #ffef96; 
+            font-size: 1.0rem; 
+            font-weight: bold; 
+            padding-left: 100%;
+            will-change: transform;
+
+        }
+       
+        #aboutus{
+            width:100%;
+            height: 700px;
+            background-color: #fff;
+        }
+       
+        .img1{
+            height: 300px;
+            width: 450px;
+            border-radius: 15px;
+        }
+
+
+        .container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 80%;
+            margin-left: 10%;
+            padding-top: 50px;
+
+        }
+       
+        .para1{
+        text-align: justify;
+        padding-left: 60px;
+        color:#000;
+        font-style: oblique;
+        font-size: 16pxpx;
+        font-style: oblique;
+        font-family: 'Segoe UI', 'Arial', sans-serif;
+        font-weight: bold;
+        letter-spacing: 1px;
+        line-height: 1.5;
+      }
+  
+      .para2{
+        text-align: justify;
+        color:#fff;
+        font-style: oblique;
+        font-size: 18px;
+        font-style: oblique;
+        font-family: 'Segoe UI', 'Arial', sans-serif;
+        font-weight: bold;
+        letter-spacing: 1px;
+        line-height: 1.5;
+        margin-left: 25%;
+        margin-top: 40px;
+    }
+    
+    .he3{
+        font-size:2rem; 
+        font-family:'Times New Roman',serif;
+        text-align: center;
+        padding-top: 120px;
+        font-size: 3.0rem;
+        font-weight: bold;
+        letter-spacing: 1px;
+        font-style: oblique;
+
+    }
+     
+      #product{
+            width:100%;
+            height: 800px;
+            background-color:#000
+        }
+      
+        .card-img-top{
+            height: 280px; 
+            object-fit: cover; 
+            width: 100%;
+        }
+      
+        .card-body{
+             width: 100%; 
+             text-align: center;
+        }
+      
+        .card{
+            width: 20rem; 
+            min-width: 220px; 
+            box-shadow: 0 2px 12px rgba(0,0,0,0.10); 
+            display: flex; 
+            flex-direction: column; 
+            align-items: center;
+        }
+     
+
+        .emergency-btn:hover {
+            background: #b71c1c;
+            box-shadow: 0 4px 16px rgba(229,57,53,0.25);
+        }
+      
+        
+        .review-section {
+            background: #fff;
+            padding: 40px 0 60px 0;
+            height: 700px;
+        }
+        
+        .review-card {
+            background: #fff;
+            border-radius: 18px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.10);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 320px;
+            padding: 32px 24px 24px 24px;
+            margin: 0 8px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+       
+        .review-card:hover {
+            transform: translateY(-8px) scale(1.03);
+            box-shadow: 0 8px 32px rgba(0,0,0,0.18);
+        }
+       
+        .review-img {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 50%;
+            margin-bottom: 18px;
+            border: 3px solid #ffef96;
+        }
+       
+        .review-info {
+            text-align: center;
+        }
+        
+        .review-name {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 4px;
+        }
+       
+        .review-meta {
+            font-size: 0.98rem;
+            color: #888;
+            margin-bottom: 12px;
+        }
+       
+        .review-text {
+            font-size: 1.08rem;
+            color: #222;
+            font-style: italic;
+        }
+       
+        #contact {
+         width:100%;
+            height: 650px;
+           
+        }
+        
+        .col
+        {
+            color: #ffef96;
+            text-align: center;
+            font-style: oblique;
+            font-size: 28px;
+            margin-top: 40px;
+        }
+        
+        .col2{
+            color: #fff;
+            text-align: center;
+            font-style: oblique;
+            font-size: 28px;
+            margin-top: 40px;
+        }
+       
+        .spa{
+            padding-left: 80px;
+        }
+       
+        .col2{
+            color: #fff;
+            text-align: center;
+            font-style: oblique;
+            font-size: 38px;
+            margin-top: 40px;
+        }
+       
+        .last{
+            width: 100%;
+            height: 400px;
+            background-color: #000;
+        }
+       
+        .fl
+        {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 80%;
+        }
+       
+        .gallery-desc-title{
+          font-size:1.5rem;
+          color:#ffef96;
+          font-family:'Times New Roman',serif;
+          font-weight:bold; 
+          margin-bottom:10px;
+        }
+        
+        .footer-section{
+             background:#000;
+             color:#fff; 
+             padding: 40px 0 0 0;
+        }
+       
+        .footer-flex {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-evenly;
+            align-items: flex-start;
+            max-width: 1200px;
+            margin-left: 16%;
+         }
+      
+         .footer-col {
+             flex: 1;
+             min-width: 180px;
+             margin-bottom: 30px;
+        }
+ 
+        .footer-logo-col {
+                min-width: 220px;
+                margin-bottom: 50px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                padding-right: 100px;
+         }
+  
+         .footer-logo-img {
+               height: 60px;
+               margin-bottom: 12px;
+         }
+ 
+         .footer-title {
+            color: #ffef96;
+            font-family: 'Times New Roman',serif;
+            font-weight: bold;
+         }
+ 
+         .footer-tagline {
+             font-style: italic;
+             color: #ccc;
+             margin-top: 8px;
+         }
+ 
+         .footer-links-title, .footer-contact-title {
+             color: #ffef96;
+             font-size: 1.3rem;
+             margin-bottom: 16px;
+         }
+  
+         .footer-links-list, .footer-contact-list {
+            list-style: none;
+            padding: 0;
+            color: #fff;
+         }
+ 
+         .footer-links-list li, .footer-contact-list li {
+            margin-bottom: 8px;
+          }
+  
+          .footer-link {
+             color: #fff;
+             text-decoration: none;
+             transition: color 0.2s;
+          }
+  
+ 
+         .footer-copyright {
+             text-align: center;
+             color: #aaa;
+             font-size: 0.98rem;
+             border-top: 1px solid #222;
+             margin-top: 24px;
+             padding: 0 0 8px 0;
+       }
+  
+      .review-slider-container {
+        max-width: 900px;
+        margin: 0 auto;
+        position: relative;
+        background: linear-gradient(135deg, #c0c0c0 0%, #fff 100%);
+        border-radius: 32px;
+        box-shadow: 0 8px 32px rgba(0,0,0,0.13);
+        padding: 32px 0 48px 0;
+      }
+     
+      .review-slider {
+        overflow: hidden;
+        border-radius: 24px;
+      }
+      
+      .review-slider-track {
+        display: flex;
+        transition: transform 0.7s cubic-bezier(.4,0,.2,1), box-shadow 0.5s, filter 0.5s;
+      }
+      
+      .review-slide {
+        min-width: 100%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 0 16px;
+        opacity: 0;
+        pointer-events: none;
+        transform: scale(0.96) translateY(30px);
+        transition: opacity 0.6s cubic-bezier(.4,0,.2,1), transform 0.6s cubic-bezier(.4,0,.2,1);
+      }
+      
+      .review-slide.active {
+        opacity: 1;
+        pointer-events: auto;
+        transform: scale(1) translateY(0);
+        z-index: 2;
+      }
+      
+      .review-card-beauty {
+        display: flex;
+        align-items: center;
+        background: #fff;
+        border-radius: 24px;
+       
+        padding: 32px 32px 32px 24px;
+        gap: 32px;
+        min-width: 90%;
+        max-width: 480px;
+        margin: 0 auto;
+        position: relative;
+       
+      }
+      
+      .review-img-beauty {
+        width: 150px;
+        height: 150px;
+        object-fit: cover;
+        border-radius: 50%;
+        border: 4px solid #c0c0c0;
+        box-shadow: 0 2px 12px #ffe;
+        background: #fffbe6;
+      }
+      
+      .review-info-beauty {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      
+      .review-name-beauty {
+        font-size: 1.25rem;
+        font-weight: bold;
+        color: #222;
+        margin-bottom: 2px;
+      }
+      
+      .review-meta-beauty {
+        font-size: 1.05rem;
+        color: #444;
+        margin-bottom: 8px;
+        font-style: italic;
+      }
+      
+      .review-text-beauty {
+        font-size: 1.12rem;
+        color: #444;
+        font-style: italic;
+        background: #fffae0;
+        border-radius: 12px;
+        padding: 12px 18px;
+        box-shadow: 0 1px 4px #ffef9633;
+      }
+      
+      .review-slider-btn {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        background: #fffbe6;
+        color: #222;
+        border: none;
+        border-radius: 50%;
+        width: 44px;
+        height: 44px;
+        font-size: 1.7rem;
+        cursor: pointer;
+        opacity: 0.85;
+        box-shadow: 0 2px 8px #ffef9633;
+        z-index: 2;
+        transition: background 0.2s, color 0.2s, box-shadow 0.2s, transform 0.2s;
+      }
+      
+      .review-slider-btn:active {
+        transform: translateY(-50%) scale(0.93);
+      }
+      
+      .review-slider-btn:hover {
+        background: #444;
+        color: #fff;
+        opacity: 1;
+        box-shadow: 0 4px 16px #ffef9633;
+      }
+      
+      .review-slider-btn-left { left: 0; }
+      
+      .review-slider-btn-right { right: 0; }
+      
+      .review-dots {
+        display: flex;
+        justify-content: center;
+        gap: 12px;
+        margin-top: 28px;
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 12px;
+        z-index: 3;
+      }
+      
+      .review-dot {
+        width: 13px;
+        height: 13px;
+        border-radius: 50%;
+        background: #fffbe6;
+        border: 2px solid #c0c0c0;
+        box-shadow: 0 1px 4px #ffef9633;
+        cursor: pointer;
+        transition: background 0.2s, border 0.2s;
+      }
+     
+      .review-dot.active {
+        background: #c0c0c0;
+        border: 2px solid #c0c0c0;
+      }
+     
+
+        
+    </style>
+
+</head>
+
+<body>
+    <!-- Navbar from pro1.html -->
+    <nav class="navbar-custom">
+          <div class="navbar-content">
+          <div class="logo">
+          <img src="../Image/logo.png" alt="Logo" height="48" style="vertical-align:middle;">
+          <span class="logo-text">Radhe Builders</span>
+          </div>
+          <div class="nav-links">
+          <a href="home.html" class="nav-link">Home</a>
+          <a href="about.html" class="nav-link">About Us</a>
+          <a href="service.html" class="nav-link">services</a>
+          <a href="contact.html" class="nav-link">Contact</a>
+          </div>
+          <button class="emergency-btn" onclick="alert('Emergency!')">Emergency</button>
+          </div>
+    </nav>
+
+
+    <div style="height:80px;"></div>
+    <div id="backgroundSlider">
+        <img src="../Image/bg1.jpeg" class="active" alt="bg1">
+        <img src="../Image/bg2.jpg" alt="bg2">
+        <img src="../Image/bg3.jpg" alt="bg3">
+    </div>
+
+
+    <div id="backgroundOverlay"></div>
+
+  <div id="home">
+     <div class="heading">
+         <h1>Radhe Builders</h1>
+    </div>
+
+    <!-- Auto-changing Photo Gallery and Company Info Section -->
+    <div id="f3">
+        <!-- Gallery Left Side -->
+    <div id="gallery" style="position: relative;">
+        <img src="../Image/home1.jpg" class="gallery-img active" alt="Radhe Florence">
+        <img src="../Image/home2.jpg" class="gallery-img" alt="Fresh Citrus">
+        <img src="../Image/home3.jpg" class="gallery-img" alt="Mystic Attar">
+        <img src="../Image/home4.jpg" class="gallery-img" alt="Floral Dream">
+        </div>
+
+        <!-- Description Right Side -->
+        <div id="gallery-description" style="flex:1; min-width:260px; background:rgba(255,255,255,0.10); border-radius:18px; box-shadow:0 2px 12px rgba(0,0,0,0.10); padding:12px 28px; color:#fff; font-size:1.18rem; font-family:'Segoe UI','Arial',sans-serif; line-height:1.5; margin-left:32px;">
+          <div id="gallery-desc-title" ></div>
+          <div id="gallery-desc-text" style="font-size:1.08rem; color:#fff;"></div>
+          <div id="gallery-desc-more" style="font-size:1.01rem; color:#ffe; margin-top:12px;"></div>
+          <style>
+            /* Make gallery description match image height and align changes */
+            #gallery-description {
+              height: 350px;
+              display: flex;
+              flex-direction: column;
+              justify-content: center;
+            }
+          </style>
+        </div>
+    </div>
+
+   </div>
+    <!-- Marquee Slider Start -->
+    <div id="marqueeContainer" >
+     <div id="marqueeSlider" >
+           Welcome to Radhe Builders! &nbsp; | &nbsp; Book Your Dream House! &nbsp; | &nbsp; Contact us for special offers! &nbsp; | &nbsp; Visit our Gallery below!&nbsp; | &nbsp;
+          Address: 120, Royal plaja, Near Shree Ganesh Mandir, Nana Varachha, Surat 395006 &nbsp; | &nbsp; Phone: +91 9081964445 &nbsp; | &nbsp; 
+     </div>
+     </div>
+     <div id="aboutus">
+     <h1 class="he3"><span class="badge text-bg-dark">About Us</span></h1>
+        <div class="container">
+        <img src="../Image/img.jpg" alt="Image 1" class="img1">
+        <p class="para1">&nbsp;  &nbsp; Since 1983, <span class="badge text-bg-success">RADHE BUILDERS</span> has been a trusted name in the real estate industry of Gujarat. We specialize in developing premium residential and commercial properties that combine modern design, quality construction, and prime locations.<br><br>
+        Our mission is to deliver dream homes and business spaces that exceed expectations, with a focus on transparency, customer satisfaction, and timely delivery. With over four decades of experience, our dedicated team ensures every project meets the highest standards of excellence.
+        </p>
+     </div>
+     </div>
+
+
+
+<div id="product">
+          <h1 class="he3"><span class="badge text-bg-dark">Products</span></h1>
+          <div class="product-slider-container" style="position:relative; max-width:1200px; margin:0 auto; padding-top:50px;">
+          <button class="slider-btn slider-btn-left" style="position:absolute; left:0; top:50%; transform:translateY(-50%); z-index:2; background:#222; color:#fff; border:none; border-radius:50%; width:48px; height:48px; font-size:2rem; cursor:pointer; opacity:0.7;">&#8249;</button>
+          <div class="product-slider" style="overflow:hidden;">
+          <div class="product-slider-track" style="display:flex; transition:transform 0.6s cubic-bezier(.4,0,.2,1); gap:40px;">
+      
+      
+            <!-- Card 1 -->
+        <div class="card">
+            <img src="../Image/home1.jpg" class="card-img-top" alt="Radhe Florence Bungalow">
+            <div class="card-body">
+            <h5 class="card-title">Radhe Florence (3.5 BHK Bungalow)</h5>
+            </div>
+            <div style="width:100%; padding:0 1rem 1rem 1rem;">
+            <a href="../Page/flor.html" class="btn btn-dark w-100 hov">View Details</a>
+            </div>
+        </div>
+        
+        <!-- Card 2 -->
+        <div class="card">
+            <img src="../Image/home2.jpg" class="card-img-top" alt="Radhe Parisar Apartment">
+            <div class="card-body">
+            <h5 class="card-title">Radhe Parisar (2 BHK Apartment)</h5>
+            </div>
+            <div style="width:100%; padding:0 1rem 1rem 1rem;">
+            <a href="../Page/parisar.html" class="btn btn-dark w-100 hov">View Details</a>
+            </div>
+        </div>
+       
+        <!-- Card 3 -->
+        <div class="card">
+            <img src="../Image/home3.jpg" class="card-img-top" alt="Radhe Sanidhya Villa">
+            <div class="card-body">
+            <h5 class="card-title">Radhe Sanidhya (4 BHK Villa)</h5>
+            </div>
+            <div style="width:100%; padding:0 1rem 1rem 1rem;">
+            <a href="../Page/sanidhya.html" class="btn btn-dark w-100 hov">View Details</a>
+            </div>
+        </div>
+        
+        <!-- Card 4 -->
+        <div class="card">
+            <img src="../Image/home4.jpg" class="card-img-top" alt="Radhe Earth Heights Commercial">
+            <div class="card-body">
+            <h5 class="card-title">Radhe Earth Heights (Commercial Space)</h5>
+            </div>
+            <div style="width:100%; padding:0 1rem 1rem 1rem;">
+            <a href="../Page/earth.html" class="btn btn-dark w-100 hov">View Details</a>
+            </div>
+            </div>
+      </div>
+    </div>
+    <button class="slider-btn slider-btn-right" style="position:absolute; right:0; top:50%; transform:translateY(-50%); z-index:2; background:#222; color:#fff; border:none; border-radius:50%; width:48px; height:48px; font-size:2rem; cursor:pointer; opacity:0.7;">&#8250;</button>
+  </div>
+
+
+  <style>
+    .product-slider-container { max-width:1200px; margin:0 auto; }
+    .product-slider { overflow:hidden; }
+    .product-slider-track { display:flex; gap:40px; transition:transform 0.6s cubic-bezier(.4,0,.2,1); }
+    .slider-btn { position:absolute; top:50%; transform:translateY(-50%); z-index:2; background:#222; color:#fff; border:none; border-radius:50%; width:48px; height:48px; font-size:2rem; cursor:pointer; opacity:0.7; }
+    .slider-btn:active { opacity:1; }
+   
+    
+  </style>
+ 
+ 
+ <script>
+    // Product Card Slider
+    (function() {
+      const track = document.querySelector('.product-slider-track');
+      const leftBtn = document.querySelector('.slider-btn-left');
+      const rightBtn = document.querySelector('.slider-btn-right');
+      const cards = document.querySelectorAll('.product-slider-track .card');
+      let current = 0;
+      let cardsToShow = 3;
+      function updateCardsToShow() {
+        if(window.innerWidth < 650) cardsToShow = 1;
+        else if(window.innerWidth < 1000) cardsToShow = 2;
+        else cardsToShow = 3;
+      }
+      function updateSlider() {
+        const cardWidth = cards[0].offsetWidth + 40; // 40px gap
+        track.style.transform = `translateX(-${current * cardWidth}px)`;
+      }
+      function slideLeft() {
+        if(current > 0) { current--; updateSlider(); }
+      }
+      function slideRight() {
+        if(current < cards.length - cardsToShow) { current++; updateSlider(); }
+      }
+      leftBtn.addEventListener('click', slideLeft);
+      rightBtn.addEventListener('click', slideRight);
+      window.addEventListener('resize', () => {
+        updateCardsToShow();
+        if(current > cards.length - cardsToShow) current = Math.max(0, cards.length - cardsToShow);
+        updateSlider();
+      });
+      updateCardsToShow();
+      updateSlider();
+    })();
+  </script>
+</div>
+
+  <!-- People Review Section as Slider -->
+  <div class="review-section" style="background:#fff;padding:140px 0 60px 0;">
+    <h2 class="text-center mb-5" style="color:#000;font-family:'Times New Roman',serif;font-weight:bold;"><span class="badge text-bg-light">What Our Customers Say!!</span></h2>
+    <div class="review-slider-container">
+      <button class="review-slider-btn review-slider-btn-left">&#8249;</button>
+      <div class="review-slider">
+        <div class="review-slider-track">
+      
+      
+          <!-- Review Slide 1 -->
+          <div class="review-slide">
+              <div class="review-card-beauty">
+              <img src="../Image/re1.jpg" alt="Nilesh Patel" class="review-img-beauty">
+              <div class="review-info-beauty">
+              <h5 class="review-name-beauty">Nilesh Patel</h5>
+              <div class="review-meta-beauty">Home Owner &bull; Surat</div>
+              <p class="review-text-beauty">“Radhe Builders delivered my dream home on time with top-notch quality. The team was transparent and supportive throughout the process.”</p>
+              </div>
+              </div>
+          </div>
+          
+          
+          <!-- Review Slide 2 -->
+          <div class="review-slide">
+              <div class="review-card-beauty">
+              <img src="../Image/re2.jpeg" alt="Priya Shah" class="review-img-beauty">
+              <div class="review-info-beauty">
+              <h5 class="review-name-beauty">Priya Shah</h5>
+              <div class="review-meta-beauty">Apartment Owner &bull; Surat</div>
+              <p class="review-text-beauty">“I am impressed with the modern design and amenities in my new apartment. Radhe Builders made the buying process easy and stress-free.”</p>
+              </div>
+              </div>
+          </div>
+        
+        
+          <!-- Review Slide 3 -->
+          <div class="review-slide">
+              <div class="review-card-beauty">
+              <img src="../Image/re3.jpeg" alt="Rajesh Mehta" class="review-img-beauty">
+              <div class="review-info-beauty">
+              <h5 class="review-name-beauty">Rajesh Mehta</h5>
+              <div class="review-meta-beauty">Business Owner &bull; Surat</div>
+              <p class="review-text-beauty">“Our new commercial space by Radhe Builders is perfect for our business. Excellent location, great construction quality, and professional service.”</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <button class="review-slider-btn review-slider-btn-right">&#8250;</button>
+      <div class="review-dots">
+        <span class="review-dot active"></span>
+        <span class="review-dot"></span>
+        <span class="review-dot"></span>
+      </div>
+    </div>
+   
+    <script>
+      // Review Slider JS with Dots and Card Effect, manual only
+      (function() {
+        const track = document.querySelector('.review-slider-track');
+        const leftBtn = document.querySelector('.review-slider-btn-left');
+        const rightBtn = document.querySelector('.review-slider-btn-right');
+        const slides = document.querySelectorAll('.review-slide');
+        const dots = document.querySelectorAll('.review-dot');
+        let current = 0;
+        function updateSlider() {
+          slides.forEach((slide, i) => {
+            slide.classList.toggle('active', i === current);
+          });
+          dots.forEach((dot, i) => dot.classList.toggle('active', i === current));
+          track.style.transform = `translateX(-${current * 100}%)`;
+        }
+        function slideLeft() {
+          if(current > 0) { current--; updateSlider(); }
+        }
+        function slideRight() {
+          if(current < slides.length - 1) { current++; updateSlider(); }
+        }
+        leftBtn.addEventListener('click', slideLeft);
+        rightBtn.addEventListener('click', slideRight);
+        dots.forEach((dot, i) => {
+          dot.addEventListener('click', () => { current = i; updateSlider(); });
+        });
+        // No auto-slide
+        updateSlider();
+        // Remove any previous auto-slide intervals if present
+        // (No setInterval for auto-slide here)
+      })();
+    </script>
+  </div>
+  <!-- End People Review Section -->
+  
+  
+  
+  <div id="contact">
+
+    <h2 class="text-center mt-5" style="font-family:'Times New Roman',serif;font-weight:bold; padding-top: 120px;"><span class="badge text-bg-light">Contact Us</span></h2>
+    <h2 class="col">Ready to work With us?</h2>
+    <h1 class="col2">Start Your Journey With Radhe Builders Today</h1><br>
+    <p class="para2">Contact us to discuss your import requirements, request samples, or learn more <br><span class="spa">about our premium product varieties and export services.</span>
+        </p>
+        <div class="text-center" style="margin-top: 35px;">
+        <button type="button" class="btn btn-outline-light "><i class="fa-regular fa-envelope"></i>Contact Us</button>
+        <button type="button" class="btn btn-outline-light" style="margin-left: 40px;">View Our Certifications</button>
+        </div>
+</div>
+
+<footer class="footer-section" >
+  <div class="container footer-flex">
+    <!-- Logo, Name, Tagline -->
+    <div class="footer-col footer-logo-col">
+        <div>
+      <img src="../Image/logo.png" alt="Patel Perfume Logo" class="footer-logo-img">
+            </div>
+            <div>
+      <h3 class="footer-title">Radhe Builders</h3>
+      <p class="footer-tagline">We Build What You Imagine!!!<br>Since 1983</p></div>
+    
+    </div>
+    <!-- Quick Links -->
+    <div class="footer-col footer-links-col">
+      <h4 class="footer-links-title">Quick Links</h4>
+      <ul class="footer-links-list">
+        <li><a href="home.html" class="footer-link">Home</a></li>
+        <li><a href="about.html" class="footer-link">About Us</a></li>
+        <li><a href="service.html" class="footer-link">Services</a></li>
+        <li><a href="#" class="footer-link">Trust & Certifications</a></li>
+        <li><a href="contact.html" class="footer-link">Contact</a></li>
+      </ul>
+    </div>
+    <!-- Contact Us -->
+    <div class="footer-col footer-contact-col">
+      <h4 class="footer-contact-title">Contact Us</h4>
+      <ul class="footer-contact-list">
+        <li>Surat, Gujarat 388001</li>
+        <li>+91 12345 67890</li>
+        <li>radhebuilders12@gmail.com</li>
+        <li>www.radhebuilders.com</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-copyright" style="margin-bottom: 40px;">&copy; 2025 Radhe Builders. All rights reserved.</div>
+ 
+  
+
+</footer>
+    <script>
+// Home Gallery Description (right side)
+
+// Home Gallery Description (right side)
+const galleryTexts = [
+  {
+    title: 'Radhe Florence',
+    desc: 'A premium 3.5 BHK Bungalow project by Radhe Builders, Surat.',
+    more: 'Avg. Price: Rs.2.07k/sq.ft | Sizes: 1400 sq.ft. | Ready to Move. Experience luxury living with modern amenities and prime location.'
+  },
+  {
+    title: 'Radhe Parisar',
+    desc: 'A premium 2 BHK Apartment project by Radhe Builders, Surat.',
+    more: 'Avg. Price: Rs.1.45k/sq.ft | Sizes: 950 sq.ft. | Under Construction. Modern design, spacious living, and excellent connectivity.'
+  },
+  {
+    title: 'Radhe Sanidhya',
+    desc: 'A premium 4 BHK Villa project by Radhe Builders, Surat.',
+    more: 'Avg. Price: Rs.2.85k/sq.ft | Sizes: 2100 sq.ft. | Ready to Move. Luxury villas with private gardens and top-class amenities.'
+  },
+  {
+    title: 'Radhe Earth Heights',
+    desc: 'A premium Commercial Space project by Radhe Builders, Surat.',
+    more: 'Avg. Price: Rs.3.10k/sq.ft | Sizes: 600-2000 sq.ft. | Possession Soon. Ideal for offices, showrooms, and retail businesses.'
+  }
+];
+
+function updateGalleryText(idx) {
+  const title = document.getElementById('gallery-desc-title');
+  const desc = document.getElementById('gallery-desc-text');
+  const more = document.getElementById('gallery-desc-more');
+  if (title && desc && more) {
+    title.textContent = galleryTexts[idx].title;
+    desc.textContent = galleryTexts[idx].desc;
+    more.textContent = galleryTexts[idx].more;
+  }
+}
+
+// Initial description
+updateGalleryText(0);
+
+// Marquee slider animation
+const marquee = document.getElementById('marqueeSlider');
+let marqueePos = 0;
+function animateMarquee() {
+  marqueePos -= 1;
+  if (marqueePos < -marquee.offsetWidth) {
+    marqueePos = marquee.parentElement.offsetWidth;
+  }
+  marquee.style.transform = `translateX(${marqueePos}px)`;
+  requestAnimationFrame(animateMarquee);
+}
+animateMarquee();
+</script>
+    <script>
+    // Background slider (existing)
+    const bgImages = document.querySelectorAll('#backgroundSlider img');
+    let bgIndex = 0;
+    setInterval(() => {
+        bgImages[bgIndex].classList.remove('active');
+        bgIndex = (bgIndex + 1) % bgImages.length;
+        bgImages[bgIndex].classList.add('active');
+    }, 3500);
+
+    // Gallery slider (new)
+    const galleryImgs = document.querySelectorAll('.gallery-img');
+    let galleryIndex = 0;
+    function setGallerySlide(idx) {
+        // Hide all images
+        galleryImgs.forEach((img, i) => {
+            img.style.opacity = 0;
+            img.classList.remove('active');
+        });
+        // Show current image
+        galleryImgs[idx].style.opacity = 1;
+        galleryImgs[idx].classList.add('active');
+        // Update text
+        updateGalleryText(idx);
+    }
+    setGallerySlide(0);
+    setInterval(() => {
+        galleryIndex = (galleryIndex + 1) % galleryImgs.length;
+        setGallerySlide(galleryIndex);
+    }, 2500);
+    </script>
+</body>
+</html>
